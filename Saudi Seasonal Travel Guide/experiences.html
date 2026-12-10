@@ -25,6 +25,10 @@
             Saudi Arabia offers many different experiences.
             Discover what you can do based on your interests.
         </p>
+        <h3>My Travel Bucket List</h3>
+        <p id="activityCount">0 activities selected</p>
+        <ul id="bucketList"></ul>
+        <button type="button" onclick="clearActivities()">Clear List</button>
         <section class="experience">
             <h3>Heritage & Culture</h3>
             <img src="heritage.jpg" alt="Saudi heritage">
@@ -35,10 +39,10 @@
             </p>
 
             <ul>
-                <li>Explore Hegra in AlUla</li>
-                <li>Visit Diriyah in Riyadh</li>
-                <li>Walk through Al-Balad in Jeddah</li>
-                <li>Visit Al-Qaisariya Souq in Al-Ahsa</li>
+                <li>Explore Hegra in AlUla <button type="button" onclick="addActivity(this)">Add</button></li>
+                <li>Visit Diriyah in Riyadh <button type="button" onclick="addActivity(this)">Add</button></li>
+                <li>Walk through Al-Balad in Jeddah <button type="button" onclick="addActivity(this)">Add</button></li>
+                <li>Visit Al-Qaisariya Souq in Al-Ahsa <button type="button" onclick="addActivity(this)">Add</button></li>
             </ul>
         </section>
          <section class="experience">
@@ -51,10 +55,10 @@
             </p>
 
             <ul>
-                <li>Explore the mountains of Abha</li>
-                <li>Visit Al-Ahsa Oasis</li>
-                <li>Enjoy the natural scenery of Al-Baha</li>
-                <li>Discover the landscapes of Taif</li>
+                <li>Explore the mountains of Abha <button type="button" onclick="addActivity(this)">Add</button></li>
+                <li>Visit Al-Ahsa Oasis <button type="button" onclick="addActivity(this)">Add</button></li>
+                <li>Enjoy the natural scenery of Al-Baha <button type="button" onclick="addActivity(this)">Add</button></li>
+                <li>Discover the landscapes of Taif <button type="button" onclick="addActivity(this)">Add</button></li>
             </ul>
         </section>
 
@@ -67,10 +71,10 @@
             </p>
 
             <ul>
-                <li>Walk along Jeddah Corniche</li>
-                <li>Explore the Red Sea coast</li>
-                <li>Visit Al-Khobar Corniche</li>
-                <li>Enjoy water activities and beaches</li>
+                <li>Walk along Jeddah Corniche <button type="button" onclick="addActivity(this)">Add</button></li>
+                <li>Explore the Red Sea coast <button type="button" onclick="addActivity(this)">Add</button></li>
+                <li>Visit Al-Khobar Corniche <button type="button" onclick="addActivity(this)">Add</button></li>
+                <li>Enjoy water activities and beaches <button type="button" onclick="addActivity(this)">Add</button></li>
             </ul>
         </section>
         <section class="experience">
@@ -83,10 +87,10 @@
             </p>
 
             <ul>
-                <li>Hike through mountain trails in Abha</li>
-                <li>Explore the desert landscapes of AlUla</li>
-                <li>Try outdoor activities in Al-Baha</li>
-                <li>Discover different hiking locations around the Kingdom</li>
+                <li>Hike through mountain trails in Abha <button type="button" onclick="addActivity(this)">Add</button></li>
+                <li>Explore the desert landscapes of AlUla <button type="button" onclick="addActivity(this)">Add</button></li>
+                <li>Try outdoor activities in Al-Baha <button type="button" onclick="addActivity(this)">Add</button></li>
+                <li>Discover different hiking locations around the Kingdom <button type="button" onclick="addActivity(this)">Add</button></li>
             </ul>
         </section>
                 <section class="experience">
@@ -99,10 +103,10 @@
             </p>
 
             <ul>
-                <li>Explore Riyadh's modern attractions</li>
-                <li>Visit restaurants and cafés in Jeddah</li>
-                <li>Enjoy the waterfront in Al-Khobar</li>
-                <li>Discover shopping and entertainment destinations</li>
+                <li>Explore Riyadh's modern attractions <button type="button" onclick="addActivity(this)">Add</button></li>
+                <li>Visit restaurants and cafés in Jeddah <button type="button" onclick="addActivity(this)">Add</button></li>
+                <li>Enjoy the waterfront in Al-Khobar <button type="button" onclick="addActivity(this)">Add</button></li>
+                <li>Discover shopping and entertainment destinations <button type="button" onclick="addActivity(this)">Add</button></li>
             </ul>
         </section>
     </div>
@@ -111,6 +115,7 @@
             <a href="compare.html" class="next-arrow">Next Page →</a>
         </footer>
 
-    </body>
+    <script src="interactions.js"></script>
+</body>
         
 </html>
