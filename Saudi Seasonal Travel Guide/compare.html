@@ -22,6 +22,15 @@
         <h2>Compare Destinations</h2>
         <p>Not sure where to go? Compare your options.</p>
         
+        <h3>Compare Two Destinations</h3>
+        <label for="city1">First destination:</label>
+        <select id="city1"><option>Riyadh</option><option>AlUla</option><option>Al-Ahsa</option><option>Al-Khobar</option><option>Abha</option><option>Al-Baha</option><option>Taif</option><option>Jeddah</option></select>
+        <label for="city2">Second destination:</label>
+        <select id="city2"><option>Riyadh</option><option>AlUla</option><option>Al-Ahsa</option><option>Al-Khobar</option><option>Abha</option><option>Al-Baha</option><option>Taif</option><option>Jeddah</option></select>
+        <label for="travelSeason">Travel season:</label>
+        <select id="travelSeason"><option>Winter</option><option>Spring</option><option>Summer</option><option>Autumn</option></select>
+        <button type="button" onclick="compareCities()">Compare</button>
+        <div id="comparisonResult"></div>
         <table>
             <thead>
                 <tr>
@@ -94,5 +103,6 @@
             <a href="experiences.html" class="prev-arrow" >← Previous Page</a>
             <a href="plan.html" class="next-arrow">Next Page →</a>
         </footer>
-  </body>
+  <script src="interactions.js"></script>
+</body>
 </html>
