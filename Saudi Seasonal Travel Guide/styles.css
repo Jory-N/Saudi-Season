@@ -26,8 +26,8 @@ header h2 {
 
 .content-page section h3 {
     color: #5c4799;
-    margin-top: 0;
-    margin-bottom: 12px;
+    margin-top: 18px;
+    margin-bottom: 10px;
 }
 
 .content-page section img {
@@ -93,6 +93,20 @@ th, td {
 th {
     background-color: #e8e2f6;
     color: #2b2244;
+}
+
+.error {
+    color: red;
+    font-style: italic;
+    margin-left: 10px;
+    visibility: hidden;
+}
+
+.feedback-box {
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid transparent;
+    visibility: hidden;
 }
 
 footer {
