@@ -56,6 +56,7 @@ window.addEventListener("load", function () {
             var selectedCompanions = getCheckedRadioValue(document.forms["tripForm"].companions);
             var selectedInterests = getCheckedValues(document.forms["tripForm"].interests);
             var travelerCount = parseInt(travelersInput.value, 10);
+            var suggestedTip = getTripSuggestion(destinationSelect.value, selectedSeason, selectedCompanions);
 
             feedback.style.visibility = "visible";
             feedback.style.color = "#1f5c2e";
@@ -73,7 +74,9 @@ window.addEventListener("load", function () {
                 " (" +
                 selectedCompanions +
                 ") | Interests: " +
-                selectedInterests.join(", ");
+                selectedInterests.join(", ") +
+                "<br><strong>Suggested Tip:</strong> " +
+                suggestedTip;
         } else {
             feedback.style.visibility = "visible";
             feedback.style.color = "#b30000";
@@ -82,6 +85,44 @@ window.addEventListener("load", function () {
             feedback.textContent = "Please fix the highlighted fields before submitting your trip plan.";
         }
     });
+
+    function getTripSuggestion(dest, season, companions) {
+        var tip = "";
+
+        if (dest === "riyadh") {
+            tip = "Explore Diriyah, historic souqs, and modern city districts.";
+        } else if (dest === "alula") {
+            tip = "Plan desert stargazing and heritage site visits during cooler hours.";
+        } else if (dest === "alahsa") {
+            tip = "Visit the palm oasis, Al-Qarah mountain, and local traditional markets.";
+        } else if (dest === "alkhobar") {
+            tip = "Enjoy waterfront walks along the Corniche and coastal dining.";
+        } else if (dest === "abha") {
+            tip = "Pack a light jacket for highland breezes, mountain viewpoints, and green valleys.";
+        } else if (dest === "albaha") {
+            tip = "Focus on misty mountain trails, forests, and traditional stone villages.";
+        } else if (dest === "taif") {
+            tip = "Look for cool mountain weather, rose farms, and scenic ridge views.";
+        } else if (dest === "jeddah") {
+            tip = "Spend time around Al-Balad and the Red Sea waterfront in the evening.";
+        } else {
+            tip = "Balance outdoor sights with comfortable daytime pacing.";
+        }
+
+        if (season === "summer") {
+            tip = tip + " Schedule outdoor stops early in the morning or after sunset.";
+        } else if (season === "winter") {
+            tip = tip + " Ideal season for desert and outdoor excursions across the kingdom.";
+        }
+
+        if (companions === "family") {
+            tip = tip + " Group nearby stops together for easier family travel.";
+        } else if (companions === "friends") {
+            tip = tip + " Mix shared activities with flexible free time for group preferences.";
+        }
+
+        return tip;
+    }
 
     function hideAllErrors() {
         var errors = document.getElementsByClassName("error");
