@@ -28,7 +28,12 @@
         Discover the best destinations to visit throughout the year.
     </p>
 
-    <section>
+    <label for="seasonFilter">Choose a season:</label>
+    <select id="seasonFilter" onchange="filterSeasons(this.value)">
+        <option>All</option><option>Winter</option><option>Spring</option><option>Summer</option><option>Autumn</option>
+    </select>
+    <p id="seasonCount"></p>
+    <section id="Winter">
         <h3>Winter</h3>
 
         <p>
@@ -64,7 +69,7 @@
         </ul>
     </section>
 
-    <section>
+    <section id="Spring">
         <h3>Spring</h3>
 
         <p>
@@ -85,7 +90,7 @@
         </ul>
     </section>
 
-    <section>
+    <section id="Summer">
         <h3>Summer</h3>
 
         <p>
@@ -106,7 +111,7 @@
         </ul>
     </section>
 
-    <section>
+    <section id="Autumn">
         <h3>Autumn</h3>
 
         <p>
@@ -132,4 +137,7 @@
         <a href="experiences.html" class="next-arrow">Next Page →</a>
     </footer>
 
+<script src="interactions.js"></script>
+<script>initializeSeasons();</script>
 </body>
+</html>
