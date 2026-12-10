@@ -25,7 +25,7 @@
       <h2>Find Your Saudi Escape</h2>
       <p>Tell us a little about your trip and we'll help you plan it.</p>
 
-      <form action="#" method="post">
+      <form action="trip.php" method="post">
 
         <h3>When do you want to travel?</h3>
         <input type="radio" id="winter" name="season" value="winter" required>
@@ -38,15 +38,15 @@
         <label for="autumn">Autumn</label>
 
         <h3>What are you interested in?</h3>
-        <input type="checkbox" id="nature" name="interests" value="nature">
+        <input type="checkbox" id="nature" name="interests[]" value="nature">
         <label for="nature">Nature</label><br>
-        <input type="checkbox" id="heritage" name="interests" value="heritage">
+        <input type="checkbox" id="heritage" name="interests[]" value="heritage">
         <label for="heritage">Heritage &amp; Culture</label><br>
-        <input type="checkbox" id="adventure" name="interests" value="adventure">
+        <input type="checkbox" id="adventure" name="interests[]" value="adventure">
         <label for="adventure">Adventure</label><br>
-        <input type="checkbox" id="beaches" name="interests" value="beaches">
+        <input type="checkbox" id="beaches" name="interests[]" value="beaches">
         <label for="beaches">Beaches</label><br>
-        <input type="checkbox" id="city" name="interests" value="city">
+        <input type="checkbox" id="city" name="interests[]" value="city">
         <label for="city">City experiences</label>
 
         <h3>How long is your trip?</h3>
