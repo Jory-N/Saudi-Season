@@ -1,7 +1,12 @@
+.{
+    box-sizing:border-box;
+}
+
+
 body {
     font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 40px 0;
+    margin: 40px;
+    padding: 15px ;
     color: #333333;
     background-color: #f8f6fc;
 }
@@ -9,6 +14,9 @@ body {
 header {
     background-color: #e8e2f6;
     text-align: center;
+    color:#1b4d3e;
+    padding:20px;
+    margin-bottom:20px;
 }
 
 header h2 {
@@ -82,6 +90,7 @@ table {
     width: 100%;
     margin-top: 10px;
     background: #ffffff;
+    border-collapse:collapse;
 }
 
 th, td {
@@ -111,6 +120,9 @@ th {
 
 footer {
     margin-top: 20px;
+    padding:15px;
+    overflow:auto;
+    
 }
 
 .prev-arrow {
@@ -120,3 +132,37 @@ footer {
 .next-arrow {
     float: right;
 }
+
+nav {
+display: flex;
+justify-content: space-around;
+align-items: center;
+flex-wrap: wrap;
+padding: 15px;
+margin-top: 15px;
+}
+nav a {
+text-decoration: none;
+color: #1b4d3e;
+padding: 10px;
+font-weight: bold;
+}
+nav a:hover {
+background-color: #1b4d3e;
+color: white;
+}
+
+form {
+background-color: white;
+padding: 20px;
+margin-top: 20px;
+}
+form h3 {
+color: #1b4d3e;
+margin-top: 20px;
+}
+form input,
+form select {
+margin: 8px 5px;
+padding: 8px;
+
