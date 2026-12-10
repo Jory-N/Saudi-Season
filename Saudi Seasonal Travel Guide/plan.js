@@ -52,7 +52,7 @@ window.addEventListener("load", function () {
             isCompanionsValid &&
             isDestinationValid
         ) {
-            var selectedSeason = getCheckedRadioValue(document.forms["tripForm"].season);
+           /* var selectedSeason = getCheckedRadioValue(document.forms["tripForm"].season);
             var selectedCompanions = getCheckedRadioValue(document.forms["tripForm"].companions);
             var selectedInterests = getCheckedValues(document.forms["tripForm"].interests);
             var travelerCount = parseInt(travelersInput.value, 10);
@@ -74,7 +74,7 @@ window.addEventListener("load", function () {
                 " (" +
                 selectedCompanions +
                 ") | Interests: " +
-                selectedInterests.join(", ") +
+                selectedInterests.join(", ")*/document.tripForm.submit(); +
                 "<br><strong>Suggested Tip:</strong> " +
                 suggestedTip;
         } else {
@@ -194,7 +194,7 @@ window.addEventListener("load", function () {
     }
 
     function validateInterests() {
-        var selected = getCheckedValues(document.forms["tripForm"].interests);
+        var selected = getCheckedValues(document.forms["tripForm"] ["interests[]"]);
         if (selected.length === 0) {
             showError("interestsError", null, "Please select at least one interest.");
             return false;
