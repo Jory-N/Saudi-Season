@@ -106,3 +106,30 @@ footer {
 .next-arrow {
     float: right;
 }
+/* Milestone 2 - Interactive Buttons */
+
+button[onclick="addActivity(this)"],
+button[onclick="clearActivities()"],
+button[onclick="compareCities()"],
+#bucketList button {
+    background-color: #5c4799;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 12px;
+    margin: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button[onclick="addActivity(this)"]:hover,
+button[onclick="clearActivities()"]:hover,
+button[onclick="compareCities()"]:hover,
+#bucketList button:hover {
+    background-color: #4a3b75;
+}
+
+button[onclick="addActivity(this)"]:disabled {
+    background-color: #c9c1df;
+    cursor: default;
+}
