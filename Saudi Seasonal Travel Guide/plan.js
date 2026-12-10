@@ -74,9 +74,10 @@ window.addEventListener("load", function () {
                 " (" +
                 selectedCompanions +
                 ") | Interests: " +
-                selectedInterests.join(", ")*/document.tripForm.submit(); +
+                selectedInterests.join(", ")+
                 "<br><strong>Suggested Tip:</strong> " +
-                suggestedTip;
+                suggestedTip;*/
+            document.tripForm.submit();
         } else {
             feedback.style.visibility = "visible";
             feedback.style.color = "#b30000";
