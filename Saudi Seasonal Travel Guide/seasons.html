@@ -1,16 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <title>Explore The Cities</title>
-        <link rel="stylesheet" href="styles.css" />
-        <script src="script.js"></script>
-    </head>
-    
+<head>
+    <meta charset="UTF-8" />
+    <title>Explore The Cities</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js"></script>
+</head>
+
 <body class="content-page">
     <header>
         <h1>Saudi Seasonal Travel Guide</h1>
-
         <nav>
             <a href="HomePage.html">Home | </a>
             <a href="seasons.html">Explore The Cities | </a>
@@ -18,9 +17,9 @@
             <a href="compare.html">Compare Destinations | </a>
             <a href="plan.html">Plan Your Trip </a>
         </nav>
-        </header>
-    
-<div class ="content-box">
+    </header>
+
+<div class="content-box">
     <h2>Explore The Cities</h2>
 
     <p>
@@ -30,17 +29,15 @@
 
     <label for="seasonFilter">Choose a season:</label>
     <select id="seasonFilter" onchange="filterSeasons(this.value)">
-        <option>All</option><option>Winter</option><option>Spring</option><option>Summer</option><option>Autumn</option>
+        <option>All</option>
+        <option>Winter</option>
+        <option>Spring</option>
+        <option>Summer</option>
+        <option>Autumn</option>
     </select>
+
     <p id="seasonCount"></p>
-    <form action="search.php" method="get">
-        <label for="searchSeason">Search destinations by season:</label>
-        <select id="searchSeason" name="season">
-            <option>Winter</option><option>Spring</option>
-            <option>Summer</option><option>Autumn</option>
-        </select>
-        <input type="submit" value="Search">
-    </form>
+
     <section id="Winter">
         <h3>Winter</h3>
 
@@ -139,13 +136,15 @@
             </li>
         </ul>
     </section>
- </div>
-    <footer>
-        <a href="HomePage.html" class="prev-arrow">← Previous Page</a>
-        <a href="experiences.html" class="next-arrow">Next Page →</a>
-    </footer>
+</div>
+
+<footer>
+    <a href="HomePage.html" class="prev-arrow">← Previous Page</a>
+    <a href="experiences.html" class="next-arrow">Next Page →</a>
+</footer>
 
 <script src="interactions.js"></script>
 <script>initializeSeasons();</script>
+
 </body>
 </html>
