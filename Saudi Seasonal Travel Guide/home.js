@@ -5,31 +5,30 @@ function showSeasonTip(season) {
 
     if (season == "Winter") {
         tip.textContent =
-            "Winter: Enjoy desert adventures and heritage sites.";
+            "Recommended: AlUla, Riyadh and Al-Ahsa. Ideal for heritage tours, desert adventures and cultural experiences.";
     }
     else if (season == "Spring") {
         tip.textContent =
-            "Spring: Explore gardens, valleys and blooming roses.";
+            "Recommended: Taif and Al-Baha. Ideal for rose gardens, mountain views and nature walks.";
     }
     else if (season == "Summer") {
         tip.textContent =
-            "Summer: Visit cooler mountain destinations.";
+            "Recommended: Abha and Al-Baha. Ideal for mountain trips, hiking and escaping the summer heat.";
     }
     else if (season == "Autumn") {
         tip.textContent =
-            "Autumn: Enjoy coastal destinations and outdoor activities.";
+            "Recommended: Jeddah and Yanbu. Ideal for coastal walks, beaches and outdoor activities.";
     }
 
     tip.style.color = "#5c4799";
 }
-
 
 function resetSeasonTip() {
 
     var tip = document.getElementById("seasonTip");
 
     tip.textContent =
-        "Move your mouse over a season to discover a travel tip.";
+        "Move your mouse over a season to discover recommended destinations.";
 
     tip.style.color = "#333333";
 }
@@ -40,15 +39,11 @@ function toggleTravelTips() {
     var button = document.getElementById("tipsButton");
 
     if (tips.style.display == "none") {
-
         tips.style.display = "block";
-        button.textContent = "Hide Travel Tips";
-
+        button.textContent = "Hide Travel Checklist";
     }
     else {
-
         tips.style.display = "none";
-        button.textContent = "Show More Travel Tips";
-
+        button.textContent = "Show Travel Checklist";
     }
 }
