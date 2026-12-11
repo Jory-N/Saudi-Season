@@ -54,6 +54,8 @@ Example:
 The database contains two tables:
 - `destination`
 - `activities`
+- `users`
+- `trip_plans`
 
 ### 4. Configure Database Connection
 The PHP pages use `db.php` to connect to the database.
