@@ -17,7 +17,7 @@ GET was chosen because the operation retrieves information without modifying dat
 
 ### POST Method
 
-The POST method is used in `plan.html` to submit the user's trip preferences, including the season, interests, trip duration, travel companions, and destination. The submitted data is processed by `trip.php` to display a personalized trip summary.
+The POST method is used in `plan.html` to submit the user's trip preferences, including the season, interests, trip duration, travel companions, and destination. The submitted data is processed by `plan.php` to display a personalized trip summary.
 
 POST was chosen because it sends multiple form inputs in the request body without displaying them in the URL.
 
