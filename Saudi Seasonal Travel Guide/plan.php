@@ -15,6 +15,14 @@ $activities = [];
 $matchingActivities = [];
 $noInterestMatch = false;
 
+$interestLabels = [
+    "nature" => "Nature",
+    "heritage" => "Heritage & Culture",
+    "adventure" => "Adventure",
+    "beaches" => "Beaches",
+    "city" => "City experiences"
+];
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     $errors[] = "Please submit the trip form first.";
 } else {
@@ -71,14 +79,6 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
         "jeddah" => "Jeddah",
         "yanbu" => "Yanbu",
         "tabuk" => "Tabuk"
-    ];
-
-    $interestLabels = [
-        "nature" => "Nature",
-        "heritage" => "Heritage & Culture",
-        "adventure" => "Adventure",
-        "beaches" => "Beaches",
-        "city" => "City experiences"
     ];
 
     $nameLength = preg_match_all("/./us", $fullName, $nameMatches);
