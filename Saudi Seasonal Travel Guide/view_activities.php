@@ -11,6 +11,8 @@ $result = mysqli_query($con, $query);
 ?>
 
 <h2>All Activities</h2>
+ <a href="add_activity.php">+ Add New Activity</a>
+<br><br>
 
 <table border="1">
 
