@@ -2,38 +2,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
     <title>Different Experiences</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body class="content-page">
-
-<header>
-    <h1>Saudi Seasonal Travel Guide</h1>
-    <nav>
-        <a href="HomePage.html">Home | </a>
-        <a href="seasons.php">Explore The Cities | </a>
-        <a href="experiences.php">Different Experiences | </a>
-        <a href="compare.html">Compare Destinations | </a>
-        <a href="plan.html">Plan Your Trip | </a>
-        <a href="my_trips.html">My Trips</a>
-    </nav>
-</header>
+  <header>
+        <h1>Saudi Seasonal Travel Guide</h1>
+        <nav>
+            <a href="HomePage.html">Home | </a>
+            <a href="seasons.html">Explore The Cities | </a>
+            <a href="experiences.html">Different Experiences | </a>
+            <a href="compare.html">Compare Destinations | </a>
+            <a href="plan.html">Plan Your Trip | </a>
+            <a href="my_trips.html">My Trips </a>
+        </nav>
+    </header>
 
 <div class="content-box">
 
-    <div class="journey">
-        <strong>Step 3 of 5 — Choose Your Activities</strong>
-        <p>Season → Destination → Activities → Compare → Plan</p>
-    </div>
+    <h2>Different Experiences</h2>
 
-    <h2>Discover Your Travel Experiences</h2>
-
-    <p>Explore activities that match your interests and create your personal travel wishlist.</p>
+    <p>
+        Saudi Arabia offers many different experiences.
+        Discover what you can do based on your interests.
+    </p>
 
     <form action="search.php" method="get">
-        <label for="interest">Find destinations by interest:</label>
+        <label for="interest">Search destinations by interest:</label>
 
         <select id="interest" name="interest">
             <option>Heritage &amp; Culture</option>
@@ -43,47 +40,26 @@
             <option>City Experiences</option>
         </select>
 
-        <input type="submit" value="Find Destinations">
+        <input type="submit" value="Search">
     </form>
 
-    <div class="wishlist-box">
+    <h3>My Travel Bucket List</h3>
 
-        <h3>My Travel Wishlist</h3>
+    <p id="activityCount">0 activities selected</p>
 
-        <p>Add activities you would like to experience during your trip.</p>
+    <ul id="bucketList"></ul>
 
-        <p id="activityCount">0 activities selected</p>
+    <button type="button" onclick="clearActivities()">Clear List</button>
 
-        <ul id="bucketList"></ul>
-
-        <button type="button" onclick="clearActivities()">
-            Clear Wishlist
-        </button>
-
-        <button type="button" onclick="window.print()">
-            Print Wishlist
-        </button>
-
-        <p>This wishlist is temporary. Print it before leaving this page.</p>
-
-    </div>
-
-    <label for="experienceFilter">Show activities by category:</label>
-
-    <select id="experienceFilter" onchange="filterExperiences(this.value)">
-        <option>All</option>
-        <option>Heritage</option>
-        <option>Nature</option>
-        <option>Beaches</option>
-        <option>Adventure</option>
-        <option>City</option>
-    </select>
-
-    <section class="experience" id="Heritage">
+    <section class="experience">
         <h3>Heritage & Culture</h3>
+
         <img src="heritage.jpg" alt="Saudi heritage">
 
-        <p>Discover historical sites, traditional markets and old neighborhoods.</p>
+        <p>
+            Discover the history and culture of Saudi Arabia through
+            historical sites, traditional markets, and old neighborhoods.
+        </p>
 
         <ul>
             <li>Explore Hegra in AlUla <button type="button" onclick="addActivity(this)">Add</button></li>
@@ -93,11 +69,15 @@
         </ul>
     </section>
 
-    <section class="experience" id="Nature">
+    <section class="experience">
         <h3>Nature</h3>
+
         <img src="nature.webp" alt="Nature in Saudi Arabia">
 
-        <p>Explore green mountains, valleys and beautiful oases.</p>
+        <p>
+            Enjoy Saudi Arabia's natural landscapes, from green mountains
+            and valleys to beautiful oases.
+        </p>
 
         <ul>
             <li>Explore the mountains of Abha <button type="button" onclick="addActivity(this)">Add</button></li>
@@ -107,11 +87,15 @@
         </ul>
     </section>
 
-    <section class="experience" id="Beaches">
+    <section class="experience">
         <h3>Sea & Beaches</h3>
+
         <img src="beach.jpg" alt="Saudi beach">
 
-        <p>Relax by the sea and discover coastal experiences.</p>
+        <p>
+            Relax by the sea and enjoy coastal destinations with beautiful
+            views and different water activities.
+        </p>
 
         <ul>
             <li>Walk along Jeddah Corniche <button type="button" onclick="addActivity(this)">Add</button></li>
@@ -121,11 +105,15 @@
         </ul>
     </section>
 
-    <section class="experience" id="Adventure">
+    <section class="experience">
         <h3>Adventure</h3>
+
         <img src="adventure.jpg" alt="Adventure in Saudi Arabia">
 
-        <p>Discover outdoor adventures in deserts and mountains.</p>
+        <p>
+            For adventure lovers, Saudi Arabia offers exciting outdoor
+            activities in deserts, mountains, and natural areas.
+        </p>
 
         <ul>
             <li>Hike through mountain trails in Abha <button type="button" onclick="addActivity(this)">Add</button></li>
@@ -135,11 +123,15 @@
         </ul>
     </section>
 
-    <section class="experience" id="City">
+    <section class="experience">
         <h3>City Experiences</h3>
+
         <img src="city.jpg" alt="Saudi city">
 
-        <p>Enjoy shopping, restaurants, entertainment and modern attractions.</p>
+        <p>
+            Experience modern Saudi cities through shopping, restaurants,
+            entertainment, and famous landmarks.
+        </p>
 
         <ul>
             <li>Explore Riyadh's modern attractions <button type="button" onclick="addActivity(this)">Add</button></li>
@@ -148,14 +140,6 @@
             <li>Discover shopping and entertainment destinations <button type="button" onclick="addActivity(this)">Add</button></li>
         </ul>
     </section>
-
-    <div class="next-step">
-        <h3>Still Deciding Where to Go?</h3>
-        <p>Compare destinations based on your travel season and preferred experiences.</p>
-        <a href="compare.html" class="admin-button">
-            Compare Destinations →
-        </a>
-    </div>
 
 </div>
 
