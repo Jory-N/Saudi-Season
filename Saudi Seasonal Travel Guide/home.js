@@ -23,7 +23,7 @@ function showSeasonTip(season) {
     tip.style.color = "#5c4799";
 }
 
-// Mouseout event
+
 function resetSeasonTip() {
 
     var tip = document.getElementById("seasonTip");
@@ -34,7 +34,6 @@ function resetSeasonTip() {
     tip.style.color = "#333333";
 }
 
-// Click event
 function toggleTravelTips() {
 
     var tips = document.getElementById("extraTips");
