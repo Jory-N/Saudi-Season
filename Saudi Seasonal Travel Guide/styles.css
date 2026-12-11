@@ -1,4 +1,4 @@
-.{
+* {
     box-sizing:border-box;
 }
 
@@ -176,4 +176,119 @@ form input,
 form select {
 margin: 8px 5px;
 padding: 8px;
+}
+
+/* Visual improvements */
+body {
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+header {
+    padding: 24px 15px 12px;
+    border-bottom: 4px solid #5c4799;
+}
+header h1 { margin: 0; font-size: 32px; }
+nav { margin-top: 10px; padding: 8px; }
+nav a { border-radius: 5px; }
+.content-box {
+    max-width: 1100px;
+    padding: 30px;
+    border: 1px solid #dcd4ed;
+    border-radius: 10px;
+}
+.content-box h2 { color: #2b2244; margin-top: 0; }
+.content-box h3 { color: #5c4799; }
+.homepage .cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 25px 0;
+}
+.homepage .card {
+    width: 23%;
+    min-width: 150px;
+    margin-bottom: 15px;
+    padding: 12px;
+    background-color: #f8f6fc;
+    border: 1px solid #dcd4ed;
+    border-radius: 8px;
+}
+.homepage .card:hover { background-color: #e8e2f6; }
+.homepage .card img { height: 160px; border-radius: 5px; }
+.homepage .featured {
+    background-color: #e8e2f6;
+    border-left: 4px solid #5c4799;
+    padding: 15px;
+    border-radius: 5px;
+}
+.content-page section {
+    margin: 24px 0;
+    padding: 20px;
+    background-color: #f8f6fc;
+    border: 1px solid #dcd4ed;
+    border-radius: 8px;
+}
+.content-page section h3 { margin-top: 0; }
+.content-page section img { border-radius: 6px; }
+.content-page section li { margin-bottom: 8px; }
+select, input[type="text"], input[type="email"], input[type="number"], textarea {
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    padding: 9px;
+    border: 1px solid #dcd4ed;
+    border-radius: 5px;
+    background-color: white;
+    color: #333333;
+}
+select:focus, input:focus, textarea:focus { border-color: #5c4799; }
+button, input[type="submit"], input[type="reset"] {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    padding: 8px 14px;
+    margin: 4px;
+    border: 1px solid #5c4799;
+    border-radius: 5px;
+    background-color: #5c4799;
+    color: white;
+    cursor: pointer;
+}
+button:hover, input[type="submit"]:hover, input[type="reset"]:hover {
+    background-color: #1b4d3e;
+    color: white;
+}
+button:disabled { background-color: #e8e2f6; color: #51416f; cursor: default; }
+input[type="reset"] { background-color: #e8e2f6; color: #2b2244; }
+#seasonCount, #activityCount {
+    background-color: #e8e2f6;
+    color: #2b2244;
+    padding: 10px 14px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+#bucketList li { padding: 8px; margin-bottom: 5px; background-color: #f8f6fc; }
+.experience button { padding: 5px 12px; }
+#city1, #city2, #travelSeason { margin: 6px 10px 10px 4px; }
+#comparisonResult { margin: 15px 0; }
+#comparisonResult p { padding: 12px; background-color: #e8e2f6; }
+table { margin-top: 20px; }
+th { background-color: #5c4799; color: white; }
+td { background-color: #ffffff; }
+tr:hover td { background-color: #f8f6fc; }
+form { background-color: #f8f6fc; border: 1px solid #dcd4ed; border-radius: 8px; }
+form h3 {
+    background-color: #e8e2f6;
+    padding: 10px 14px;
+    border-left: 4px solid #5c4799;
+    margin-top: 24px;
+}
+form input[type="text"], form input[type="email"], form input[type="number"] {
+    width: 100%;
+    max-width: 450px;
+    margin-left: 0;
+}
+form label { color: #2b2244; }
+footer { max-width: 1100px; margin: 20px auto; }
+footer a { color: #5c4799; font-weight: bold; }
+footer a:hover { color: #1b4d3e; }
 
