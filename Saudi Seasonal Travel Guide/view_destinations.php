@@ -7,6 +7,8 @@ $result = mysqli_query($con, $query);
 ?>
 
 <h2>All Destinations</h2>
+<a href="add_destination.php">+ Add New Destination</a>
+<br><br>
 
 <table border="1">
 
