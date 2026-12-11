@@ -1,564 +1,198 @@
-
 <?php
-mysqli_report(MYSQLI_REPORT_OFF);
-require_once "db.php";
-mysqli_set_charset($con, "utf8mb4");
+include("db.php");
 
-function escapeHtml($value)
-{
-    return htmlspecialchars((string) $value, ENT_QUOTES, "UTF-8");
-}
+$output_html = "";
 
-$errors = [];
-$trip = null;
-$activities = [];
-$matchingActivities = [];
-$noInterestMatch = false;
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-$interestLabels = [
-    "nature" => "Nature",
-    "heritage" => "Heritage & Culture",
-    "adventure" => "Adventure",
-    "beaches" => "Beaches",
-    "city" => "City experiences"
-];
-
-if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-    $errors[] = "Please submit the trip form first.";
-} else {
-    $fullName = $_POST["full_name"] ?? "";
+    $full_name = $_POST["full_name"] ?? "";
     $email = $_POST["email"] ?? "";
     $season = $_POST["season"] ?? "";
     $duration = $_POST["duration"] ?? "";
     $companions = $_POST["companions"] ?? "";
-    $destinationKey = $_POST["destination"] ?? "";
+    $destination = $_POST["destination"] ?? "";
     $interests = $_POST["interests"] ?? [];
 
-    $fullName = is_string($fullName) ? trim($fullName) : "";
-    $email = is_string($email) ? trim($email) : "";
+    $errors = [];
 
-    $seasonNames = [
-        "winter" => "Winter",
-        "spring" => "Spring",
-        "summer" => "Summer",
-        "autumn" => "Autumn"
-    ];
-
-    $durationDays = [
-        "1-2" => 2,
-        "3-4" => 4,
-        "5+" => 6
-    ];
-
-    $durationLabels = [
-        "1-2" => "1–2 days",
-        "3-4" => "3–4 days",
-        "5+" => "5+ days"
-    ];
-
-    $companionLabels = [
-        "solo" => "Solo",
-        "friends" => "Friends",
-        "family" => "Family"
-    ];
-
-    $travelerCounts = [
-        "solo" => 1,
-        "friends" => 2,
-        "family" => 4
-    ];
-
-    $destinationNames = [
-        "riyadh" => "Riyadh",
-        "alula" => "AlUla",
-        "alahsa" => "Al-Ahsa",
-        "alkhobar" => "Al-Khobar",
-        "abha" => "Abha",
-        "albaha" => "Al-Baha",
-        "taif" => "Taif",
-        "jeddah" => "Jeddah",
-        "yanbu" => "Yanbu",
-        "tabuk" => "Tabuk"
-    ];
-
-    $nameLength = preg_match_all("/./us", $fullName, $nameMatches);
-
-    if ($fullName === "" || $nameLength === false || $nameLength > 80) {
-        $errors[] = "Enter a name that is no longer than 80 characters.";
+    $clean_name = is_string($full_name) ? trim($full_name) : "";
+    if ($clean_name === "") {
+        $errors[] = "Invalid full name";
     }
 
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 120) {
-        $errors[] = "Enter a valid email address.";
+    $clean_email = is_string($email) ? trim($email) : "";
+    if ($clean_email === "" || !filter_var($clean_email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = "Invalid email";
     }
 
-    if (!is_string($season) || !isset($seasonNames[$season])) {
-        $errors[] = "Choose a valid travel season.";
+    if (!is_string($season) ||
+        !in_array(trim($season), ["winter", "spring", "summer", "autumn"], true)) {
+        $errors[] = "Invalid season";
     }
 
-    if (!is_string($duration) || !isset($durationDays[$duration])) {
-        $errors[] = "Choose a valid trip length.";
+    if (!is_string($duration) ||
+        !in_array(trim($duration), ["1-2", "3-4", "5+"], true)) {
+        $errors[] = "Invalid duration";
     }
 
-    if (!is_string($companions) || !isset($companionLabels[$companions])) {
-        $errors[] = "Choose who you are traveling with.";
+    if (!is_string($companions) ||
+        !in_array(trim($companions), ["solo", "friends", "family"], true)) {
+        $errors[] = "Invalid companions";
     }
 
-    if (!is_string($destinationKey) || !isset($destinationNames[$destinationKey])) {
-        $errors[] = "Choose a valid destination.";
+    if (!is_string($destination) ||
+        !in_array(trim($destination), [
+                        "riyadh", "alula", "alahsa", "alkhobar",
+            "abha", "albaha", "taif", "jeddah",
+            "yanbu", "tabuk"
+        ], true)) {
+        $errors[] = "Invalid destination";
     }
 
     if (!is_array($interests)) {
-        $errors[] = "Your selected interests are not valid.";
-        $interests = [];
+        $errors[] = "Invalid interests";
     } else {
         foreach ($interests as $interest) {
-            if (!is_string($interest) || !isset($interestLabels[$interest])) {
-                $errors[] = "One or more selected interests are not valid.";
+            if (!is_string($interest) ||
+                !in_array(trim($interest), [
+                    "nature", "heritage", "adventure", "beaches", "city"
+                ], true)) {
+                $errors[] = "Invalid interest";
                 break;
             }
         }
     }
 
     if (empty($errors)) {
-        $destinationName = $destinationNames[$destinationKey];
-        $seasonName = $seasonNames[$season];
-        $numberOfDays = $durationDays[$duration];
-        $numberOfTravelers = $travelerCounts[$companions];
+        $clean_season = trim($season);
+        $clean_duration = trim($duration);
+        $clean_companions = trim($companions);
+        $clean_destination = trim($destination);
+        $clean_interests = array_map(function ($item) {
+            return trim($item);
+        }, $interests);
 
-        $destinationStatement = mysqli_prepare(
-            $con,
-            "SELECT id, name, region, best_season, description FROM destination WHERE name = ? LIMIT 1"
-        );
+        $dest_name_map = [
+            "riyadh"   => "Riyadh",
+            "alula"    => "AlUla",
+            "alahsa"   => "Al-Ahsa",
+            "alkhobar" => "Al-Khobar",
+            "abha"     => "Abha",
+            "albaha"   => "Al-Baha",
+            "taif"     => "Taif",
+            "jeddah"   => "Jeddah",
+            "yanbu"    => "Yanbu",
+            "tabuk"    => "Tabuk"
+        ];
+        $dest_db_name = mysqli_real_escape_string($con, $dest_name_map[$clean_destination]);
+        $dest_res = mysqli_query($con, "SELECT id FROM destination WHERE name = '$dest_db_name' LIMIT 1");
 
-        if (!$destinationStatement) {
-            $errors[] = "The destination could not be loaded. Please try again.";
+        if (!$dest_res || mysqli_num_rows($dest_res) === 0) {
+            die("Destination not found in database.");
+        }
+        $destination_id = (int) mysqli_fetch_assoc($dest_res)["id"];
+
+        $safe_name = mysqli_real_escape_string($con, $clean_name);
+        $safe_email = mysqli_real_escape_string($con, $clean_email);
+
+        $check_user = mysqli_query($con, "SELECT id FROM users WHERE email = '$safe_email' LIMIT 1");
+        if ($check_user && mysqli_num_rows($check_user) > 0) {
+            $user_id = (int) mysqli_fetch_assoc($check_user)["id"];
+            mysqli_query($con, "UPDATE users SET full_name = '$safe_name' WHERE id = $user_id");
         } else {
-            mysqli_stmt_bind_param($destinationStatement, "s", $destinationName);
-            mysqli_stmt_execute($destinationStatement);
-
-            mysqli_stmt_bind_result(
-                $destinationStatement,
-                $destinationId,
-                $savedDestinationName,
-                $destinationRegion,
-                $bestSeason,
-                $destinationDescription
-            );
-
-            if (!mysqli_stmt_fetch($destinationStatement)) {
-                $errors[] = "This destination could not be found in the database.";
+            $insert_user = "INSERT INTO users (full_name, email) VALUES ('$safe_name', '$safe_email')";
+            if (!mysqli_query($con, $insert_user)) {
+                die("Database error saving user: " . mysqli_error($con));
             }
-
-            mysqli_stmt_close($destinationStatement);
+            $user_id = (int) mysqli_insert_id($con);
         }
 
-        if (empty($errors)) {
-            $userStatement = mysqli_prepare(
-                $con,
-                "SELECT id FROM users WHERE email = ? LIMIT 1"
-            );
+        $duration_days_map = [
+            "1-2" => 2,
+            "3-4" => 4,
+            "5+"  => 6
+        ];
+        $duration_days = $duration_days_map[$clean_duration];
 
-            if (!$userStatement) {
-                $errors[] = "Your details could not be saved. Please try again.";
-            } else {
-                mysqli_stmt_bind_param($userStatement, "s", $email);
-                mysqli_stmt_execute($userStatement);
-                mysqli_stmt_bind_result($userStatement, $userId);
+        $travelers_map = [
+            "solo"    => 1,
+            "friends" => 2,
+            "family"  => 4
+        ];
+        $travelers = $travelers_map[$clean_companions];
 
-                $userFound = mysqli_stmt_fetch($userStatement);
+        $season_formatted = mysqli_real_escape_string($con, ucfirst($clean_season));
+        $interests_label = !empty($clean_interests) ? implode(", ", $clean_interests) : "none";
+        $notes_text = "Companions: $clean_companions | Duration range: $clean_duration | Interests: $interests_label";
+        $safe_notes = mysqli_real_escape_string($con, $notes_text);
 
-                mysqli_stmt_close($userStatement);
+        $insert_plan = "INSERT INTO trip_plans (user_id, destination_id, season, duration_days, travelers, notes)
+                        VALUES ($user_id, $destination_id, '$season_formatted', $duration_days, $travelers, '$safe_notes')";
 
-                if ($userFound) {
-                    $updateUserStatement = mysqli_prepare(
-                        $con,
-                        "UPDATE users SET full_name = ? WHERE id = ?"
-                    );
-
-                    if (!$updateUserStatement) {
-                        $errors[] = "Your details could not be updated. Please try again.";
-                    } else {
-                        mysqli_stmt_bind_param(
-                            $updateUserStatement,
-                            "si",
-                            $fullName,
-                            $userId
-                        );
-
-                        if (!mysqli_stmt_execute($updateUserStatement)) {
-                            $errors[] = "Your details could not be updated. Please try again.";
-                        }
-
-                        mysqli_stmt_close($updateUserStatement);
-                    }
-                } else {
-                    $insertUserStatement = mysqli_prepare(
-                        $con,
-                        "INSERT INTO users (full_name, email) VALUES (?, ?)"
-                    );
-
-                    if (!$insertUserStatement) {
-                        $errors[] = "Your details could not be saved. Please try again.";
-                    } else {
-                        mysqli_stmt_bind_param(
-                            $insertUserStatement,
-                            "ss",
-                            $fullName,
-                            $email
-                        );
-
-                        if (!mysqli_stmt_execute($insertUserStatement)) {
-                            $errors[] = "Your details could not be saved. Please try again.";
-                        } else {
-                            $userId = mysqli_insert_id($con);
-                        }
-
-                        mysqli_stmt_close($insertUserStatement);
-                    }
-                }
-            }
+        if (!mysqli_query($con, $insert_plan)) {
+            die("Database error saving trip plan: " . mysqli_error($con));
         }
 
-        if (empty($errors)) {
-            $selectedInterestNames = [];
+        ob_start();
+        echo "<h2>Your Trip Plan</h2>";
+        echo "Name: " . htmlspecialchars($clean_name, ENT_QUOTES, "UTF-8") . "<br>";
+        echo "Email: " . htmlspecialchars($clean_email, ENT_QUOTES, "UTF-8") . "<br>";
+        echo "Season: " . htmlspecialchars($clean_season, ENT_QUOTES, "UTF-8") . "<br>";
+        echo "Duration: " . htmlspecialchars($clean_duration, ENT_QUOTES, "UTF-8") . "<br>";
+        echo "Companions: " . htmlspecialchars($clean_companions, ENT_QUOTES, "UTF-8") . "<br>";
+        echo "Destination: " . htmlspecialchars($clean_destination, ENT_QUOTES, "UTF-8") . "<br>";
 
-            foreach ($interests as $interest) {
-                $selectedInterestNames[] = $interest;
-            }
+        echo "Interests:<br>";
 
-            $interestText = empty($selectedInterestNames)
-                ? "No interests selected"
-                : implode(", ", $selectedInterestNames);
-
-            $notes = "Companions: " . $companions .
-                " | Duration range: " . $duration .
-                " | Interests: " . $interestText;
-
-            $insertTripStatement = mysqli_prepare(
-                $con,
-                "INSERT INTO trip_plans (user_id, destination_id, season, duration_days, travelers, notes) VALUES (?, ?, ?, ?, ?, ?)"
-            );
-
-            if (!$insertTripStatement) {
-                $errors[] = "Your trip could not be saved. Please try again.";
-            } else {
-                mysqli_stmt_bind_param(
-                    $insertTripStatement,
-                    "iisiis",
-                    $userId,
-                    $destinationId,
-                    $seasonName,
-                    $numberOfDays,
-                    $numberOfTravelers,
-                    $notes
-                );
-
-                if (!mysqli_stmt_execute($insertTripStatement)) {
-                    $errors[] = "Your trip could not be saved. Please try again.";
-                }
-
-                mysqli_stmt_close($insertTripStatement);
-            }
+        foreach ($clean_interests as $interest) {
+            echo htmlspecialchars($interest, ENT_QUOTES, "UTF-8") . "<br>";
         }
+        echo "<br><a href=\"plan.html\">Back to Plan Your Trip</a>";
+        $output_html = ob_get_clean();
 
-        if (empty($errors)) {
-            $activityStatement = mysqli_prepare(
-                $con,
-                "SELECT id, name, description FROM activities WHERE destination_id = ? ORDER BY id"
-            );
+    } else {
+        ob_start();
+        echo "<h2>Please check your information:</h2>";
 
-            if (!$activityStatement) {
-                $errors[] = "The recommendations could not be loaded. Please try again.";
-            } else {
-                mysqli_stmt_bind_param(
-                    $activityStatement,
-                    "i",
-                    $destinationId
-                );
-
-                mysqli_stmt_execute($activityStatement);
-
-                mysqli_stmt_bind_result(
-                    $activityStatement,
-                    $activityId,
-                    $activityName,
-                    $activityDescription
-                );
-
-                while (mysqli_stmt_fetch($activityStatement)) {
-                    $activities[] = [
-                        "id" => $activityId,
-                        "name" => $activityName,
-                        "description" => $activityDescription
-                    ];
-                }
-
-                mysqli_stmt_close($activityStatement);
-            }
+        foreach ($errors as $error) {
+            echo htmlspecialchars($error, ENT_QUOTES, "UTF-8") . "<br>";
         }
-
-        if (empty($errors)) {
-            $interestKeywords = [
-                "nature" => [
-                    "nature", "mountain", "forest", "valley",
-                    "oasis", "scenery", "landscape", "desert",
-                    "rock", "green"
-                ],
-                "heritage" => [
-                    "heritage", "historic", "historical",
-                    "old town", "old streets", "hegra",
-                    "diriyah", "souq", "traditional",
-                    "coral-stone", "nabataean", "culture"
-                ],
-                "adventure" => [
-                    "hike", "hiking", "trail", "trails",
-                    "adventure", "outdoor", "climb", "desert"
-                ],
-                "beaches" => [
-                    "beach", "beaches", "coast", "corniche",
-                    "waterfront", "red sea", "gulf", "sea"
-                ],
-                "city" => [
-                    "city", "modern", "cafe", "cafes",
-                    "restaurant", "restaurants", "shopping",
-                    "entertainment", "market", "souq"
-                ]
-            ];
-
-            if (empty($interests)) {
-                $matchingActivities = $activities;
-            } else {
-                foreach ($activities as $activity) {
-                    $activityText = strtolower(
-                        $activity["name"] . " " . $activity["description"]
-                    );
-
-                    $matchesInterest = false;
-
-                    foreach ($interests as $interest) {
-                        foreach ($interestKeywords[$interest] as $keyword) {
-                            if (strpos($activityText, $keyword) !== false) {
-                                $matchesInterest = true;
-                                break 2;
-                            }
-                        }
-                    }
-
-                    if ($matchesInterest) {
-                        $matchingActivities[] = $activity;
-                    }
-                }
-
-                if (empty($matchingActivities) && !empty($activities)) {
-                    $matchingActivities = $activities;
-                    $noInterestMatch = true;
-                }
-            }
-
-            $trip = [
-                "full_name" => $fullName,
-                "email" => $email,
-                "season" => $seasonName,
-                "duration" => $durationLabels[$duration],
-                "days" => $numberOfDays,
-                "companions" => $companionLabels[$companions],
-                "travelers" => $numberOfTravelers,
-                "destination" => $savedDestinationName,
-                "region" => $destinationRegion,
-                "best_season" => $bestSeason,
-                "description" => $destinationDescription,
-                "interests" => $interests
-            ];
-        }
+        echo "<br><a href=\"plan.html\">Back to Plan Your Trip</a>";
+        $output_html = ob_get_clean();
     }
+
+} else {
+    $output_html = "Please submit the form first.<br><br><a href=\"plan.html\">Go to Plan Your Trip</a>";
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Trip Recommendations</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Trip Plan</title>
+    <link rel="stylesheet" href="styles.css" />
 </head>
-
 <body class="content-page">
+    <header>
+        <h1>Saudi Seasonal Travel Guide</h1>
+        <nav>
+            <a href="HomePage.html">Home | </a>
+            <a href="seasons.html">Explore The Cities | </a>
+            <a href="experiences.html">Different Experiences | </a>
+            <a href="compare.html">Compare Destinations | </a>
+            <a href="plan.html">Plan Your Trip </a>
+        </nav>
+    </header>
 
-<header>
-    <h1>Saudi Seasonal Travel Guide</h1>
-    <nav>
-        <a href="HomePage.html">Home</a>
-        <a href="seasons.php">Explore The Cities</a>
-        <a href="experiences.php">Different Experiences</a>
-        <a href="compare.html">Compare Destinations</a>
-        <a href="plan.html">Plan Your Trip</a>
-        <a href="my_trips.html">My Trips</a>
-    </nav>
-</header>
+    <div class="content-box">
+        <?php echo $output_html; ?>
+    </div>
 
-<div class="content-box">
-
-    <?php if (!empty($errors)): ?>
-
-        <h2>We Could Not Create Your Trip Plan</h2>
-
-        <?php foreach ($errors as $error): ?>
-            <p><?php echo escapeHtml($error); ?></p>
-        <?php endforeach; ?>
-
-        <p><a href="plan.html">Return to the trip form</a></p>
-
-    <?php elseif ($trip !== null): ?>
-
-        <h2>Your Trip Recommendations</h2>
-
-        <p>
-            Thank you, <?php echo escapeHtml($trip["full_name"]); ?>.
-            Your trip plan has been saved.
-        </p>
-
-        <section>
-            <h3>Your Trip Details</h3>
-
-            <p>
-                <strong>Destination:</strong>
-                <?php echo escapeHtml($trip["destination"]); ?>,
-                <?php echo escapeHtml($trip["region"]); ?> Region
-            </p>
-
-            <p>
-                <strong>Season:</strong>
-                <?php echo escapeHtml($trip["season"]); ?>
-            </p>
-
-            <p>
-                <strong>Trip length:</strong>
-                <?php echo escapeHtml($trip["duration"]); ?>
-            </p>
-
-            <p>
-                <strong>Traveling with:</strong>
-                <?php echo escapeHtml($trip["companions"]); ?>
-            </p>
-
-            <p>
-                <strong>Number of travelers:</strong>
-                <?php echo escapeHtml($trip["travelers"]); ?>
-            </p>
-
-            <p>
-                <strong>Destination overview:</strong>
-                <?php echo escapeHtml($trip["description"]); ?>
-            </p>
-
-            <p>
-                <strong>Best season listed in our guide:</strong>
-                <?php echo escapeHtml($trip["best_season"]); ?>
-            </p>
-
-            <?php if (!empty($trip["interests"])): ?>
-
-                <p>
-                    <strong>Your interests:</strong>
-
-                    <?php
-                    $selectedLabels = [];
-
-                    foreach ($trip["interests"] as $interest) {
-                        $selectedLabels[] = $interestLabels[$interest];
-                    }
-
-                    echo escapeHtml(implode(", ", $selectedLabels));
-                    ?>
-                </p>
-
-            <?php else: ?>
-
-                <p>
-                    <strong>Your interests:</strong>
-                    No specific interests selected
-                </p>
-
-            <?php endif; ?>
-        </section>
-
-        <section>
-            <h3>Suggested Activities</h3>
-
-            <?php if ($noInterestMatch): ?>
-
-                <p>
-                    There were no exact matches for the interests you selected,
-                    so these are the available activities for
-                    <?php echo escapeHtml($trip["destination"]); ?>.
-                </p>
-
-            <?php elseif (empty($matchingActivities)): ?>
-
-                <p>
-                    There are no activities saved for this destination yet.
-                </p>
-
-            <?php else: ?>
-
-                <p>
-                    These recommendations are based on the activities
-                    currently saved in our guide.
-                </p>
-
-                <?php foreach ($matchingActivities as $index => $activity): ?>
-
-                    <div>
-                        <h4>Day <?php echo $index + 1; ?></h4>
-
-                        <p>
-                            <strong>
-                                <?php echo escapeHtml($activity["name"]); ?>
-                            </strong>
-                        </p>
-
-                        <?php if (trim($activity["description"]) !== ""): ?>
-
-                            <p>
-                                <?php echo escapeHtml($activity["description"]); ?>
-                            </p>
-
-                        <?php endif; ?>
-                    </div>
-
-                <?php endforeach; ?>
-
-                <?php if (count($matchingActivities) < $trip["days"]): ?>
-
-                    <p>
-                        Your selected trip is longer than the activity list
-                        currently available for this destination. You can
-                        keep the remaining days flexible or revisit an
-                        activity you enjoyed.
-                    </p>
-
-                <?php endif; ?>
-
-            <?php endif; ?>
-        </section>
-
-        <p>
-            You can view this saved trip later from the My Trips page
-            using your email address.
-        </p>
-
-        <p><a href="my_trips.html">Go to My Trips</a></p>
-        <p><a href="plan.html">Plan Another Trip</a></p>
-
-    <?php endif; ?>
-
-</div>
-
-<footer>
-    <a href="plan.html" class="prev-arrow">Back to Form</a>
-    <a href="HomePage.html" class="next-arrow">Home</a>
-</footer>
-
+    <footer>
+        <a href="plan.html" class="prev-arrow">&larr; Back to Form</a>
+        <a href="HomePage.html" class="next-arrow">Home &rarr;</a>
+        <p style="clear: both;"></p>
+    </footer>
 </body>
 </html>
