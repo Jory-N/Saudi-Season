@@ -1,18 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Saudi by Season</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Saudi by Season</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="home.js"></script>
 </head>
 
 <body class="homepage">
 
-  <div class="banner">
-    
-  </div>  
-   <header>
+    <div class="banner"></div>
+
+    <header>
         <h1>Saudi Seasonal Travel Guide</h1>
         <nav>
             <a href="HomePage.html">Home | </a>
@@ -20,52 +21,97 @@
             <a href="experiences.html">Different Experiences | </a>
             <a href="compare.html">Compare Destinations | </a>
             <a href="plan.html">Plan Your Trip | </a>
-            <a href="my_trips.html">My Trips </a>
+            <a href="my_trips.html">My Trips</a>
         </nav>
     </header>
-  
-<div class ="content-box">
-  <div class="intro">
-    <h2>When is the best time to visit?</h2>
-    <p>Choose a season and discover where to go in Saudi Arabia.</p>
-  </div>
 
-  <div class="cards">
+    <div class="content-box">
 
-    <div class="card">
-      <a href="seasons.html#Winter"><img src="winter.jpg" alt="Winter" width="250"></a>
-      <h3> Winter</h3>
-      <p>Explore heritage and desert landscapes.</p>
+        <div class="intro">
+            <h2>When is the best time to visit?</h2>
+            <p>Choose a season and discover where to go in Saudi Arabia.</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <a href="seasons.html#Winter">
+                    <img src="winter.jpg" alt="Winter" width="250"
+                         onmouseover="showSeasonTip('Winter')"
+                         onmouseout="resetSeasonTip()">
+                </a>
+                <h3>Winter</h3>
+                <p>Explore heritage and desert landscapes.</p>
+            </div>
+
+            <div class="card">
+                <a href="seasons.html#Spring">
+                    <img src="spring.jpg" alt="Spring" width="250"
+                         onmouseover="showSeasonTip('Spring')"
+                         onmouseout="resetSeasonTip()">
+                </a>
+                <h3>Spring</h3>
+                <p>Enjoy blooming valleys and mild weather.</p>
+            </div>
+
+            <div class="card">
+                <a href="seasons.html#Summer">
+                    <img src="summer.jpg" alt="Summer" width="250"
+                         onmouseover="showSeasonTip('Summer')"
+                         onmouseout="resetSeasonTip()">
+                </a>
+                <h3>Summer</h3>
+                <p>Escape to the cooler mountains.</p>
+            </div>
+
+            <div class="card">
+                <a href="seasons.html#Autumn">
+                    <img src="autumn.jpg" alt="Autumn" width="250"
+                         onmouseover="showSeasonTip('Autumn')"
+                         onmouseout="resetSeasonTip()">
+                </a>
+                <h3>Autumn</h3>
+                <p>Relax in pleasant days and festivals.</p>
+            </div>
+
+        </div>
+
+        <div class="featured">
+            <h3>Featured Destination of the Season</h3>
+            <p>AlUla: Explore ancient heritage sites and breathtaking desert landscapes.</p>
+        </div>
+
+        <div class="travel-tips">
+
+            <h3>Seasonal Travel Tips</h3>
+
+            <p id="seasonTip">
+                Move your mouse over a season to discover a travel tip.
+            </p>
+
+            <button type="button" id="tipsButton"
+                    onclick="toggleTravelTips()">
+                Show More Travel Tips
+            </button>
+
+            <div id="extraTips" style="display: none;">
+                <ul>
+                    <li>Check the weather before traveling.</li>
+                    <li>Choose activities suitable for the season.</li>
+                    <li>Book your accommodation in advance.</li>
+                    <li>Explore local culture and traditional food.</li>
+                </ul>
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="card">
-      <a href="seasons.html#Spring"><img src="spring.jpg" alt="Spring" width="250"></a>
-      <h3> Spring</h3>
-      <p>Enjoy blooming valleys and mild weather.</p>
-    </div>
+    <footer>
+        <a href="manage.php" class="admin-link">Admin Panel</a>
+        <a href="seasons.html" class="next-arrow">Next Page →</a>
+    </footer>
 
-    <div class="card">
-      <a href="seasons.html#Summer"><img src="summer.jpg" alt="Summer" width="250"></a>
-      <h3> Summer</h3>
-      <p>Escape to the cooler mountains.</p>
-      </div>
-        
-    <div class="card">
-      <a href="seasons.html#Autumn"><img src="autumn.jpg" alt="Autumn" width="250"></a>
-      <h3> Autumn</h3>
-      <p>Relax in pleasant days and festivals.</p>
-    </div>
-
-  </div>
-  
-  <div class="featured">
-    <h3>Featured Destination of the Season</h3>
-    <p>AlUla: Explore ancient heritage sites and breathtaking desert landscapes.</p>
-  </div>
-</div>
-        <footer>
-            <a href="manage.php" class="admin-link">Admin Panel</a>
-            <a href="seasons.html" class="next-arrow">Next Page →</a>
-        </footer>
-  </body>
+</body>
 </html>
+
