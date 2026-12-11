@@ -1,31 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Plan Your Trip</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="plan.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plan Your Trip</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js"></script>
+    <script src="plan.js"></script>
 </head>
-<body>
 
-  <header>
-    <h1>Saudi Seasonal Travel Guide</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="cities.html">Explore The Cities</a>
-      <a href="experiences.html">Different Experiences</a>
-      <a href="compare.html">Compare Destinations</a>
-      <a href="plan.html">Plan Your Trip</a>
-    </nav>
-  </header>
+<body class="content-page">
+    <header>
+        <h1>Saudi Seasonal Travel Guide</h1>
+        <nav>
+            <a href="HomePage.html">Home | </a>
+            <a href="seasons.html">Explore The Cities | </a>
+            <a href="experiences.html">Different Experiences | </a>
+            <a href="compare.html">Compare Destinations | </a>
+            <a href="plan.html">Plan Your Trip </a>
+        </nav>
+    </header>
 
-  <main>
-    <section>
-      <h2>Find Your Saudi Escape</h2>
-      <p>Tell us a little about your trip and we'll help you plan it.</p>
+<div class="content-box">
+    <h2>Find Your Saudi Escape</h2>
+    <p>Tell us a little about your trip and we'll help you plan it.</p>
 
-      <form action="Plan.php" method="POST">
+    <form action="plan.php" method="POST">
 
         <h3>Your Personal Information</h3>
         <label for="full_name">Full Name:</label><br>
@@ -59,10 +59,10 @@
         <h3>How long is your trip?</h3>
         <label for="duration">Trip length:</label>
         <select id="duration" name="duration" required>
-          <option value="">-- Select --</option>
-          <option value="1-2">1–2 days</option>
-          <option value="3-4">3–4 days</option>
-          <option value="5+">5+ days</option>
+            <option value="">-- Select --</option>
+            <option value="1-2">1–2 days</option>
+            <option value="3-4">3–4 days</option>
+            <option value="5+">5+ days</option>
         </select>
 
         <h3>Who are you traveling with?</h3>
@@ -76,29 +76,30 @@
         <h3>Preferred destination</h3>
         <label for="destination">Choose a destination:</label>
         <select id="destination" name="destination" required>
-          <option value="">-- Select --</option>
-          <option value="riyadh">Riyadh</option>
-          <option value="alula">AlUla</option>
-          <option value="alahsa">Al-Ahsa</option>
-          <option value="alkhobar">Al-Khobar</option>
-          <option value="abha">Abha</option>
-          <option value="albaha">Al-Baha</option>
-          <option value="taif">Taif</option>
-          <option value="jeddah">Jeddah</option>
+            <option value="">-- Select --</option>
+            <option value="riyadh">Riyadh</option>
+            <option value="alula">AlUla</option>
+            <option value="alahsa">Al-Ahsa</option>
+            <option value="alkhobar">Al-Khobar</option>
+            <option value="abha">Abha</option>
+            <option value="albaha">Al-Baha</option>
+            <option value="taif">Taif</option>
+            <option value="jeddah">Jeddah</option>
         </select>
 
         <br><br>
         <input type="submit" value="Plan My Trip">
         <input type="reset" value="Clear">
-      </form>
-    </section>
-  </main>
+    </form>
+</div>
 
-  <footer>
+<footer>
     <a class="prev-arrow" href="compare.html">&larr; Previous Page</a>
-    <a class="next-arrow" href="index.html">Next Page &rarr;</a>
+    <a class="next-arrow" href="HomePage.html">Next Page &rarr;</a>
     <p style="clear: both;"></p>
-  </footer>
+</footer>
+
+<script src="interactions.js"></script>
 
 </body>
 </html>
