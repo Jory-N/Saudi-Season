@@ -1,40 +1,35 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8" />
     <title>Explore The Cities</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js"></script>
 </head>
 
 <body class="content-page">
-
-<header>
-    <h1>Saudi Seasonal Travel Guide</h1>
-    <nav>
-        <a href="HomePage.html">Home | </a>
-        <a href="seasons.php">Explore The Cities | </a>
-        <a href="experiences.php">Different Experiences | </a>
-        <a href="compare.html">Compare Destinations | </a>
-        <a href="plan.html">Plan Your Trip | </a>
-        <a href="my_trips.html">My Trips</a>
-    </nav>
-</header>
+   <header>
+        <h1>Saudi Seasonal Travel Guide</h1>
+        <nav>
+            <a href="HomePage.html">Home | </a>
+            <a href="seasons.html">Explore The Cities | </a>
+            <a href="experiences.html">Different Experiences | </a>
+            <a href="compare.html">Compare Destinations | </a>
+            <a href="plan.html">Plan Your Trip | </a>
+            <a href="my_trips.html">My Trips </a>
+        </nav>
+    </header>
 
 <div class="content-box">
-
-    <div class="journey">
-        <strong>Step 2 of 5 — Find Your Destination</strong>
-        <p>Season → Destination → Activities → Compare → Plan</p>
-    </div>
-
     <h2>Explore The Cities</h2>
 
-    <p>Choose your travel season and discover destinations that match your interests.</p>
+    <p>
+        Every season reveals a different side of Saudi Arabia.
+        Discover the best destinations to visit throughout the year.
+    </p>
 
     <label for="seasonFilter">Choose a season:</label>
-
     <select id="seasonFilter" onchange="filterSeasons(this.value)">
         <option>All</option>
         <option>Winter</option>
@@ -46,99 +41,114 @@
     <p id="seasonCount"></p>
 
     <section id="Winter">
-        <h3>Winter — December to February</h3>
-        <p>Best for heritage, desert adventures and city experiences.</p>
+        <h3>Winter</h3>
+
+        <p>
+            Enjoy cool weather, cultural attractions, heritage sites,
+            and beautiful outdoor destinations.
+        </p>
 
         <ul>
             <li>
-                <strong>Riyadh</strong> — Cultural attractions and city life.
-                <p>Recommended for: City and heritage lovers.</p>
+                <strong>Riyadh</strong> — Experience city life,
+                cultural attractions, and winter activities.
             </li>
+
             <li>
-                <strong>AlUla</strong> — Ancient heritage sites and desert landscapes.
-                <p>Recommended for: History and adventure lovers.</p>
+                <strong>AlUla</strong> — Explore ancient heritage
+                sites and breathtaking desert landscapes.
             </li>
+
             <li>
-                <strong>Al-Ahsa</strong> — Oases, traditional markets and historic landmarks.
-                <p>Recommended for: Culture and nature lovers.</p>
+                <strong>Al-Ahsa</strong> — Discover the oasis,
+                traditional markets, and historic landmarks.
             </li>
+
             <li>
-                <strong>Al-Khobar</strong> — Waterfront and city attractions.
-                <p>Recommended for: Relaxing coastal trips.</p>
+                <strong>Al-Khobar</strong> — Enjoy the waterfront,
+                city attractions, and pleasant winter weather.
             </li>
+
             <li>
-                <strong>Jeddah</strong> — Red Sea coast and historic Al-Balad.
-                <p>Recommended for: Beaches and cultural experiences.</p>
+                <strong>Jeddah</strong> — Explore the Red Sea coast,
+                Al-Balad, and cultural attractions.
             </li>
+
             <li>
-                <strong>Yanbu</strong> — Red Sea beaches and historic old town.
-                <p>Recommended for: Coastal relaxation.</p>
+                <strong>Yanbu</strong> — Relax on Red Sea beaches and
+                explore the historic old town.
             </li>
+
             <li>
-                <strong>Tabuk</strong> — Rugged mountains and desert adventures.
-                <p>Recommended for: Outdoor exploration.</p>
+                <strong>Tabuk</strong> — Discover cool winter weather,
+                rugged mountains, and desert adventures.
             </li>
         </ul>
     </section>
 
     <section id="Spring">
-        <h3>Spring — March to May</h3>
-        <p>Best for flowers, nature and outdoor activities.</p>
+        <h3>Spring</h3>
+
+        <p>
+            Spring is perfect for enjoying nature, mountain views,
+            and pleasant outdoor weather.
+        </p>
 
         <ul>
             <li>
-                <strong>Al-Baha</strong> — Green mountains and forests.
-                <p>Recommended for: Nature walks and relaxation.</p>
+                <strong>Al-Baha</strong> — Discover green mountains,
+                forests, and peaceful outdoor spaces.
             </li>
+
             <li>
-                <strong>Taif</strong> — Blooming roses and mountain views.
-                <p>Recommended for: Gardens and scenic trips.</p>
+                <strong>Taif</strong> — Enjoy blooming roses,
+                mountain views, and pleasant weather.
             </li>
         </ul>
     </section>
 
     <section id="Summer">
-        <h3>Summer — June to August</h3>
-        <p>Best for cooler mountain destinations.</p>
+        <h3>Summer</h3>
+
+        <p>
+            Escape the summer heat by visiting Saudi Arabia's
+            cooler mountain destinations.
+        </p>
 
         <ul>
             <li>
-                <strong>Abha</strong> — Mountain scenery and green landscapes.
-                <p>Recommended for: Hiking and mountain escapes.</p>
+                <strong>Abha</strong> — Experience cool temperatures,
+                mountain scenery, and green landscapes.
             </li>
+
             <li>
-                <strong>Al-Baha</strong> — Forests and refreshing mountain weather.
-                <p>Recommended for: Outdoor family trips.</p>
+                <strong>Al-Baha</strong> — Relax among forests,
+                mountains, and refreshing summer weather.
             </li>
         </ul>
     </section>
 
     <section id="Autumn">
-        <h3>Autumn — September to November</h3>
-        <p>Best for coastal trips and outdoor exploration.</p>
+        <h3>Autumn</h3>
+
+        <p>
+            Autumn brings comfortable weather for coastal trips,
+            city experiences, and outdoor exploration.
+        </p>
 
         <ul>
             <li>
-                <strong>Jeddah</strong> — Red Sea and historic Al-Balad.
-                <p>Recommended for: Culture and coastal activities.</p>
+                                <strong>Jeddah</strong> — Discover the Red Sea,
+                historic Al-Balad, and the city's coastal atmosphere.
             </li>
+
             <li>
-                <strong>Yanbu</strong> — Beaches and relaxing waterfront.
-                <p>Recommended for: Relaxation and sea activities.</p>
+                <strong>Yanbu</strong> — Enjoy calm beaches and the
+                relaxed Red Sea waterfront.
             </li>
         </ul>
     </section>
-
-    <div class="next-step">
-        <h3>What Would You Like to Do?</h3>
-        <p>Explore activities and create a wishlist before choosing your final destination.</p>
-        <a href="experiences.html" class="admin-button">
-            Explore Activities →
-        </a>
-    </div>
-
 </div>
-
 <footer>
     <a href="HomePage.html" class="prev-arrow">← Previous Page</a>
     <a href="experiences.html" class="next-arrow">Next Page →</a>
