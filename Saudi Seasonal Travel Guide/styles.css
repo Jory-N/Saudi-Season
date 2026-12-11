@@ -122,7 +122,18 @@ footer {
     margin-top: 20px;
     padding:15px;
     overflow:auto;
-    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.admin-link {
+    font-size: 14px;
+    color: #51416F;
+    text-decoration: none;
+}
+
+.admin-link:hover {
+    text-decoration: underline;
 }
 
 .prev-arrow {
