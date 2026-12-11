@@ -1,6 +1,8 @@
 <?php
 include("db.php");
 
+$output_html = "";
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $full_name = $_POST["full_name"] ?? "";
@@ -128,6 +130,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             die("Database error saving trip plan: " . mysqli_error($con));
         }
 
+        ob_start();
         echo "<h2>Your Trip Plan</h2>";
         echo "Name: " . htmlspecialchars($clean_name, ENT_QUOTES, "UTF-8") . "<br>";
         echo "Email: " . htmlspecialchars($clean_email, ENT_QUOTES, "UTF-8") . "<br>";
@@ -141,18 +144,52 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         foreach ($clean_interests as $interest) {
             echo htmlspecialchars($interest, ENT_QUOTES, "UTF-8") . "<br>";
         }
+        echo "<br><a href=\"plan.html\">Back to Plan Your Trip</a>";
+        $output_html = ob_get_clean();
 
     } else {
-
+        ob_start();
         echo "<h2>Please check your information:</h2>";
 
         foreach ($errors as $error) {
             echo htmlspecialchars($error, ENT_QUOTES, "UTF-8") . "<br>";
         }
+        echo "<br><a href=\"plan.html\">Back to Plan Your Trip</a>";
+        $output_html = ob_get_clean();
     }
 
 } else {
-    echo "Please submit the form first.";
+    $output_html = "Please submit the form first.<br><br><a href=\"plan.html\">Go to Plan Your Trip</a>";
 }
-
 ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Trip Plan</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="content-page">
+    <header>
+        <h1>Saudi Seasonal Travel Guide</h1>
+        <nav>
+            <a href="HomePage.html">Home | </a>
+            <a href="seasons.html">Explore The Cities | </a>
+            <a href="experiences.html">Different Experiences | </a>
+            <a href="compare.html">Compare Destinations | </a>
+            <a href="plan.html">Plan Your Trip </a>
+        </nav>
+    </header>
+
+    <div class="content-box">
+        <?php echo $output_html; ?>
+    </div>
+
+    <footer>
+        <a href="plan.html" class="prev-arrow">&larr; Back to Form</a>
+        <a href="HomePage.html" class="next-arrow">Home &rarr;</a>
+        <p style="clear: both;"></p>
+    </footer>
+</body>
+</html>
