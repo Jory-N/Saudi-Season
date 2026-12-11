@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Trips</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="content-page">
+    <header>
+        <h1>Saudi Seasonal Travel Guide</h1>
+        <nav>
+            <a href="HomePage.html">Home | </a>
+            <a href="seasons.html">Explore The Cities | </a>
+            <a href="experiences.html">Different Experiences | </a>
+            <a href="compare.html">Compare Destinations | </a>
+            <a href="plan.html">Plan Your Trip | </a>
+            <a href="my_trips.php">My Trips </a>
+        </nav>
+    </header>
+
+    <div class="content-box">
+        <h2>My Trips</h2>
+        <p>Enter your email address to view your saved trip plans.</p>
+
+        <form action="my_trips.php" method="GET">
+            <label for="lookup_email">Email Address:</label><br>
+            <input type="email" id="lookup_email" name="email" required>
+            <input type="submit" value="View My Trips">
+        </form>
+    </div>
+
+    <footer>
+        <a href="plan.html" class="prev-arrow">&larr; Plan Your Trip</a>
+        <a href="HomePage.html" class="next-arrow">Home &rarr;</a>
+        <p style="clear: both;"></p>
+    </footer>
+</body>
+</html>
