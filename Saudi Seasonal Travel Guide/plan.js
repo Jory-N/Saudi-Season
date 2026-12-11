@@ -1,39 +1,24 @@
-
+```javascript
 document.addEventListener("DOMContentLoaded", function () {
 
     const form = document.getElementById("tripForm");
-    const dateInput = document.getElementById("travelDate");
     const feedback = document.getElementById("form-feedback");
 
     if (!form) return;
 
-    const today = new Date();
-
-    const localToday = new Date(
-        today.getTime() - today.getTimezoneOffset() * 60000
-    ).toISOString().slice(0, 10);
-
-    dateInput.min = localToday;
-
-    function showError(field, message) {
-
-        field.setAttribute("aria-invalid", "true");
-
-        const error = document.createElement("p");
-        error.className = "field-error";
-        error.textContent = message;
-
-        const label = field.closest("label");
-
-        if (label) {
-            label.appendChild(error);
-        }
-    }
+    const errorIds = [
+        "nameError",
+        "emailError",
+        "seasonError",
+        "interestsError",
+        "durationError",
+        "companionsError",
+        "destinationError"
+    ];
 
     function clearErrors() {
-
-        form.querySelectorAll(".field-error").forEach(function (error) {
-            error.remove();
+        errorIds.forEach(function (id) {
+            document.getElementById(id).textContent = "";
         });
 
         form.querySelectorAll('[aria-invalid="true"]').forEach(function (field) {
@@ -44,14 +29,9 @@ document.addEventListener("DOMContentLoaded", function () {
         feedback.className = "form-feedback";
     }
 
-    function check(field, condition, message) {
-
-        if (!condition) {
-            showError(field, message);
-            return false;
-        }
-
-        return true;
+    function showError(field, errorId, message) {
+        document.getElementById(errorId).textContent = message;
+        field.setAttribute("aria-invalid", "true");
     }
 
     function validateForm() {
@@ -61,139 +41,76 @@ document.addEventListener("DOMContentLoaded", function () {
         let valid = true;
         let firstInvalid = null;
 
-        function validate(field, condition, message) {
+        function fail(field, errorId, message) {
+            showError(field, errorId, message);
+            valid = false;
 
-            if (!check(field, condition, message)) {
-                valid = false;
-
-                if (!firstInvalid) {
-                    firstInvalid = field;
-                }
+            if (!firstInvalid) {
+                firstInvalid = field;
             }
         }
 
         const name = form.elements.full_name;
         const email = form.elements.email;
+        const season = form.elements.season;
+        const duration = form.elements.duration;
         const companions = form.elements.companions;
-        const travelers = form.elements.travelers;
         const destination = form.elements.destination;
-        const days = form.elements.days;
-        const pace = form.elements.pace;
-        const budget = form.elements.budget;
 
         const nameValue = name.value.trim();
         const namePattern = /^[\p{L}\p{M}][\p{L}\p{M} .'-]{1,79}$/u;
 
-        validate(
-            name,
-            nameValue.length >= 2 &&
-            nameValue.length <= 80 &&
-            namePattern.test(nameValue),
-            "Please enter a valid name using letters only."
-        );
+        if (!namePattern.test(nameValue)) {
+            fail(name, "nameError", "Enter a valid name using at least 2 letters.");
+        }
 
-        validate(
-            email,
-            email.value.trim() !== "" &&
-            email.validity.valid,
-            "Please enter a valid email address."
-        );
+        if (!email.value.trim() || !email.validity.valid) {
+            fail(email, "emailError", "Enter a valid email address.");
+        }
 
-        validate(
-            companions,
-            ["solo", "friends", "family", "couple"].includes(companions.value),
-            "Please select who you are travelling with."
-        );
-
-        const travelerCount = travelers.valueAsNumber;
-
-        validate(
-            travelers,
-            travelers.value !== "" &&
-            Number.isInteger(travelerCount) &&
-            travelerCount >= 1 &&
-            travelerCount <= 20,
-            "Enter a whole number between 1 and 20."
-        );
-
-        validate(
-            destination,
-            [
-                "riyadh",
-                "alula",
-                "alahsa",
-                "alkhobar",
-                "abha",
-                "albaha",
-                "taif",
-                "jeddah",
-                "yanbu",
-                "tabuk"
-            ].includes(destination.value),
-            "Please select a destination."
-        );
-
-        validate(
-            dateInput,
-            dateInput.value !== "" &&
-            dateInput.value >= localToday &&
-            dateInput.validity.valid,
-            "Please choose today or a future arrival date."
-        );
-
-        const dayCount = days.valueAsNumber;
-
-        validate(
-            days,
-            days.value !== "" &&
-            Number.isInteger(dayCount) &&
-            dayCount >= 1 &&
-            dayCount <= 7,
-            "Enter a whole number between 1 and 7."
-        );
-
-        validate(
-            pace,
-            ["balanced", "relaxed", "active"].includes(pace.value),
-            "Please select a daily pace."
-        );
+        if (!["winter", "spring", "summer", "autumn"].includes(season.value)) {
+            fail(season[0], "seasonError", "Please select a season.");
+        }
 
         const interests = form.querySelectorAll(
             'input[name="interests[]"]:checked'
         );
 
         if (interests.length === 0) {
-
-            const error = document.createElement("p");
-            error.className = "field-error";
-            error.textContent = "Please select at least one interest.";
-
-            form.querySelector(".interest-grid").appendChild(error);
-
-            valid = false;
-
-            if (!firstInvalid) {
-                firstInvalid = form.querySelector(
-                    'input[name="interests[]"]'
-                );
-            }
+            fail(
+                form.querySelector('input[name="interests[]"]'),
+                "interestsError",
+                "Please select at least one interest."
+            );
         }
 
-        validate(
-            budget,
-            ["flexible", "low", "medium", "high"].includes(budget.value),
-            "Please select a budget."
-        );
+        if (!["1-2", "3-4", "5+"].includes(duration.value)) {
+            fail(duration, "durationError", "Please select your trip length.");
+        }
+
+        if (!["solo", "friends", "family"].includes(companions.value)) {
+            fail(companions[0], "companionsError", "Please select who you are travelling with.");
+        }
+
+        if (![
+            "riyadh",
+            "alula",
+            "alahsa",
+            "alkhobar",
+            "abha",
+            "albaha",
+            "taif",
+            "jeddah",
+            "yanbu",
+            "tabuk"
+        ].includes(destination.value)) {
+            fail(destination, "destinationError", "Please select a destination.");
+        }
 
         if (!valid) {
-
             feedback.textContent = "Please correct the highlighted fields.";
             feedback.className = "form-feedback error-message";
-
-            if (firstInvalid) {
-                firstInvalid.focus();
-            }
-
+            firstInvalid.focus();
             return false;
         }
 
@@ -204,63 +121,22 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     form.addEventListener("submit", function (event) {
-
         if (!validateForm()) {
             event.preventDefault();
         }
-
     });
 
-    function clearFieldError(field) {
-
-        const label = field.closest("label");
-
-        if (label) {
-
-            const error = label.querySelector(".field-error");
-
-            if (error) {
-                error.remove();
-                field.removeAttribute("aria-invalid");
-            }
-        }
-
-        if (field.name === "interests[]") {
-
-            const error = form.querySelector(
-                ".interest-grid .field-error"
-            );
-
-            const selected = form.querySelector(
-                'input[name="interests[]"]:checked'
-            );
-
-            if (error && selected) {
-                error.remove();
-            }
-        }
-    }
-
     form.addEventListener("input", function (event) {
-
-        if (event.target.matches("input, select")) {
-            clearFieldError(event.target);
-        }
-
+        event.target.removeAttribute("aria-invalid");
     });
 
     form.addEventListener("change", function (event) {
-
-        if (event.target.matches("input, select")) {
-            clearFieldError(event.target);
-        }
-
+        event.target.removeAttribute("aria-invalid");
     });
 
     form.addEventListener("reset", function () {
-
         clearErrors();
-
     });
 
 });
+```
