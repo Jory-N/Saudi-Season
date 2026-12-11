@@ -1,59 +1,235 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Compare</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js"></script>
+</head>
 
-<div class="travel-tips">
+<body>
 
-    <h3>Estimated Trip Budget</h3>
+    <header>
+        <h1>Saudi Seasonal Travel Guide</h1>
+        <nav>
+            <a href="HomePage.html">Home | </a>
+            <a href="seasons.html">Explore The Cities | </a>
+            <a href="experiences.html">Different Experiences | </a>
+            <a href="compare.html">Compare Destinations | </a>
+            <a href="plan.html">Plan Your Trip | </a>
+            <a href="my_trips.html">My Trips </a>
+        </nav>
+    </header>
 
-    <p>Calculate your estimated travel expenses before planning your trip.</p>
+    <div class="content-box">
 
-    <label for="budgetDays">Number of days:</label>
-    <input type="number" id="budgetDays" min="1" value="3">
+        <h2>Compare Destinations</h2>
+        <p>Not sure where to go? Compare your options.</p>
 
-    <br><br>
+        <h3>Compare Two Destinations</h3>
 
-    <label for="budgetPeople">Number of travelers:</label>
-    <input type="number" id="budgetPeople" min="1" value="2">
+        <label for="city1">First destination:</label>
+        <select id="city1">
+            <option>Riyadh</option>
+            <option>AlUla</option>
+            <option>Al-Ahsa</option>
+            <option>Al-Khobar</option>
+            <option>Abha</option>
+            <option>Al-Baha</option>
+            <option>Taif</option>
+            <option>Jeddah</option>
+            <option>Yanbu</option>
+            <option>Tabuk</option>
+        </select>
 
-    <br><br>
+        <label for="city2">Second destination:</label>
+        <select id="city2">
+            <option>Riyadh</option>
+            <option>AlUla</option>
+            <option>Al-Ahsa</option>
+            <option>Al-Khobar</option>
+            <option>Abha</option>
+            <option>Al-Baha</option>
+            <option>Taif</option>
+            <option>Jeddah</option>
+            <option>Yanbu</option>
+            <option>Tabuk</option>
+        </select>
 
-    <label for="dailyBudget">Daily budget per person (SAR):</label>
-    <input type="number" id="dailyBudget" min="1" value="300">
+        <label for="travelSeason">Travel season:</label>
+        <select id="travelSeason">
+            <option>Winter</option>
+            <option>Spring</option>
+            <option>Summer</option>
+            <option>Autumn</option>
+        </select>
 
-    <br><br>
+        <button type="button" onclick="compareCities()">Compare</button>
 
-    <button type="button" onclick="calculateBudget()">
-        Calculate Budget
-    </button>
+        <div id="comparisonResult"></div>
 
-    <p id="budgetResult"></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Region</th>
+                    <th>Destination</th>
+                    <th>Best Season</th>
+                    <th>Experience</th>
+                    <th>Ideal Trip</th>
+                </tr>
+            </thead>
 
-</div>
+            <tbody>
+                <tr>
+                    <td>Central</td>
+                    <td>Riyadh</td>
+                    <td>Winter</td>
+                    <td>City/Heritage</td>
+                    <td>3 days</td>
+                </tr>
 
-<script>
-    function calculateBudget() {
+                <tr>
+                    <td rowspan="2">Northern</td>
+                    <td>AlUla</td>
+                    <td>Winter</td>
+                    <td>Heritage/Nature</td>
+                    <td>3–4 days</td>
+                </tr>
 
-        var days = Number(document.getElementById("budgetDays").value);
+                <tr>
+                    <td>Tabuk</td>
+                    <td>Winter</td>
+                    <td>Nature/Adventure</td>
+                    <td>2–3 days</td>
+                </tr>
 
-        var people = Number(document.getElementById("budgetPeople").value);
+                <tr>
+                    <td rowspan="2">Eastern</td>
+                    <td>Al-Ahsa</td>
+                    <td>Winter</td>
+                    <td>Heritage/Nature</td>
+                    <td>2 days</td>
+                </tr>
 
-        var daily = Number(document.getElementById("dailyBudget").value);
+                <tr>
+                    <td>Al-Khobar</td>
+                    <td>Autumn/Winter</td>
+                    <td>Sea/City</td>
+                    <td>2 days</td>
+                </tr>
 
-        var result = document.getElementById("budgetResult");
+                <tr>
+                    <td rowspan="3">Southern</td>
+                    <td>Abha</td>
+                    <td>Summer</td>
+                    <td>Nature</td>
+                    <td>2–3 days</td>
+                </tr>
 
-        if (days <= 0 || people <= 0 || daily <= 0 ||
-            days % 1 != 0 || people % 1 != 0) {
+                <tr>
+                    <td>Al-Baha</td>
+                    <td>Spring/Summer</td>
+                    <td>Nature</td>
+                    <td>2–3 days</td>
+                </tr>
 
-            result.textContent = "Please enter valid positive values.";
-            result.style.color = "red";
+                <tr>
+                    <td>Taif</td>
+                    <td>Spring</td>
+                    <td>Nature/Culture</td>
+                    <td>2 days</td>
+                </tr>
 
-        } else {
+                <tr>
+                    <td rowspan="2">Western</td>
+                    <td>Jeddah</td>
+                    <td>Autumn/Winter</td>
+                    <td>Sea/Culture</td>
+                    <td>2–3 days</td>
+                </tr>
 
-            var total = days * people * daily;
+                <tr>
+                    <td>Yanbu</td>
+                    <td>Autumn/Winter</td>
+                    <td>Sea/Culture</td>
+                    <td>2 days</td>
+                </tr>
+            </tbody>
+        </table>
 
-            result.textContent = "Estimated Total Budget: " + total + " SAR";
-            result.style.color = "#5c4799";
-            result.style.fontWeight = "bold";
+        <!-- Estimated Trip Budget -->
 
+        <div class="travel-tips">
+
+            <h3>Estimated Trip Budget</h3>
+
+            <p>After comparing destinations, estimate your travel budget before planning your trip.</p>
+
+            <label for="budgetDays">Number of days:</label>
+            <input type="number" id="budgetDays" min="1" value="3">
+
+            <br><br>
+
+            <label for="budgetPeople">Number of travelers:</label>
+            <input type="number" id="budgetPeople" min="1" value="2">
+
+            <br><br>
+
+            <label for="dailyBudget">Daily budget per person (SAR):</label>
+            <input type="number" id="dailyBudget" min="1" value="300">
+
+            <br><br>
+
+            <button type="button" onclick="calculateBudget()">
+                Calculate Budget
+            </button>
+
+            <p id="budgetResult"></p>
+
+            <p>This estimate is based on your entered daily budget, not actual destination prices.</p>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <a href="experiences.html" class="prev-arrow">← Previous Page</a>
+        <a href="plan.html" class="next-arrow">Next Page →</a>
+    </footer>
+
+    <script src="interactions.js"></script>
+
+    <script>
+        function calculateBudget() {
+
+            var days = Number(document.getElementById("budgetDays").value);
+
+            var people = Number(document.getElementById("budgetPeople").value);
+
+            var daily = Number(document.getElementById("dailyBudget").value);
+
+            var result = document.getElementById("budgetResult");
+
+            if (days <= 0 || people <= 0 || daily <= 0 ||
+                days % 1 != 0 || people % 1 != 0) {
+
+                result.textContent = "Please enter valid positive values.";
+                result.style.color = "red";
+
+            } else {
+
+                var total = days * people * daily;
+
+                result.textContent = "Estimated Total Budget: " + total.toFixed(2) + " SAR";
+
+                result.style.color = "#5c4799";
+                result.style.fontWeight = "bold";
+
+            }
         }
-    }
-</script>
+    </script>
+
+</body>
+</html>
+
