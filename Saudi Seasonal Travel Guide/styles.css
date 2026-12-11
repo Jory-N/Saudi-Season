@@ -1,5 +1,4 @@
 
-
 * {
     box-sizing: border-box;
 }
@@ -12,8 +11,6 @@ body {
     background-color: #f8f6fc;
     line-height: 1.6;
 }
-
-
 
 header {
     background-color: #e8e2f6;
@@ -34,8 +31,6 @@ header h2 {
     color: #4a3b75;
     margin-bottom: 5px;
 }
-
-
 
 nav {
     display: flex;
@@ -60,8 +55,6 @@ nav a:hover {
     color: white;
 }
 
-
-
 .content-box {
     width: 95%;
     max-width: 1100px;
@@ -81,8 +74,6 @@ nav a:hover {
 .content-box h3 {
     color: #5c4799;
 }
-
-
 
 .homepage .intro,
 .homepage .featured {
@@ -143,8 +134,6 @@ nav a:hover {
     border-radius: 5px;
 }
 
-
-
 .travel-tips {
     margin-top: 25px;
     padding: 20px;
@@ -175,8 +164,6 @@ nav a:hover {
     margin-bottom: 8px;
 }
 
-
-
 .content-page section {
     margin: 24px 0;
     padding: 20px;
@@ -206,8 +193,6 @@ nav a:hover {
     margin-bottom: 8px;
 }
 
-
-
 table {
     width: 100%;
     margin-top: 20px;
@@ -233,8 +218,6 @@ td {
 tr:hover td {
     background-color: #f8f6fc;
 }
-
-
 
 form {
     background-color: #f8f6fc;
@@ -296,8 +279,6 @@ textarea:focus {
     border-color: #5c4799;
 }
 
-
-
 button,
 input[type="submit"],
 input[type="reset"],
@@ -333,8 +314,6 @@ input[type="reset"] {
     color: #2b2244;
 }
 
-
-
 #seasonCount,
 #activityCount {
     background-color: #e8e2f6;
@@ -369,13 +348,30 @@ input[type="reset"] {
     background-color: #e8e2f6;
 }
 
-
-
 .error {
     color: red;
     font-style: italic;
     margin-left: 10px;
     visibility: hidden;
+}
+
+.field-error {
+    color: #c0392b;
+    font-size: 14px;
+    margin: 4px 0 10px;
+}
+
+.form-feedback {
+    margin: 12px 0;
+}
+
+.error-message {
+    color: #c0392b;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+    border: 1px solid #c0392b;
 }
 
 .feedback-box {
@@ -384,8 +380,6 @@ input[type="reset"] {
     border: 1px solid transparent;
     visibility: hidden;
 }
-
-
 
 .admin-card {
     padding: 20px;
@@ -408,8 +402,6 @@ input[type="reset"] {
 .admin-link:hover {
     text-decoration: underline;
 }
-
-
 
 footer {
     max-width: 1100px;
@@ -437,5 +429,4 @@ footer a:hover {
 .next-arrow {
     float: right;
 }
-
 
