@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return false;
         }
 
-        feedback.textContent = "Generating your itinerary...";
+        feedback.textContent = "Saving your trip...";
         feedback.className = "form-feedback";
 
         return true;
