@@ -41,7 +41,9 @@ var cityData = {
     "Abha": ["Southern", "Summer", "Nature", "2–3 days"],
     "Al-Baha": ["Southern", "Spring/Summer", "Nature", "2–3 days"],
     "Taif": ["Southern", "Spring", "Nature/Culture", "2 days"],
-    "Jeddah": ["Western", "Autumn/Winter", "Sea/Culture", "2–3 days"]
+    "Jeddah": ["Western", "Autumn/Winter", "Sea/Culture", "2–3 days"],
+    "Yanbu": ["Western", "Autumn/Winter", "Sea/Culture", "2 days"],
+    "Tabuk": ["Northern", "Winter", "Nature/Adventure", "2–3 days"]
 };
 function compareCities() {
     var first = document.getElementById("city1").value;
