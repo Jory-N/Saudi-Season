@@ -1,257 +1,266 @@
-window.addEventListener("load", function () {
-    var form = document.getElementById("tripForm");
-    var resetBtn = document.getElementById("resetBtn");
-    var travelersInput = document.getElementById("travelers");
-    var durationSelect = document.getElementById("duration");
-    var destinationSelect = document.getElementById("destination");
 
-    if (!form) {
-        return;
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("tripForm");
+    const dateInput = document.getElementById("travelDate");
+    const feedback = document.getElementById("form-feedback");
+
+    if (!form) return;
+
+    const today = new Date();
+
+    const localToday = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 10);
+
+    dateInput.min = localToday;
+
+    function showError(field, message) {
+
+        field.setAttribute("aria-invalid", "true");
+
+        const error = document.createElement("p");
+        error.className = "field-error";
+        error.textContent = message;
+
+        const label = field.closest("label");
+
+        if (label) {
+            label.appendChild(error);
+        }
     }
 
-    hideAllErrors();
+    function clearErrors() {
 
-    travelersInput.addEventListener("blur", function () {
-        validateTravelers();
-    });
-
-    durationSelect.addEventListener("change", function () {
-        validateDuration();
-    });
-
-    destinationSelect.addEventListener("change", function () {
-        validateDestination();
-    });
-
-    if (resetBtn) {
-        resetBtn.addEventListener("click", function () {
-            hideAllErrors();
-            var feedback = document.getElementById("form-feedback");
-            feedback.style.visibility = "hidden";
-            feedback.textContent = "";
+        form.querySelectorAll(".field-error").forEach(function (error) {
+            error.remove();
         });
+
+        form.querySelectorAll('[aria-invalid="true"]').forEach(function (field) {
+            field.removeAttribute("aria-invalid");
+        });
+
+        feedback.textContent = "";
+        feedback.className = "form-feedback";
+    }
+
+    function check(field, condition, message) {
+
+        if (!condition) {
+            showError(field, message);
+            return false;
+        }
+
+        return true;
+    }
+
+    function validateForm() {
+
+        clearErrors();
+
+        let valid = true;
+        let firstInvalid = null;
+
+        function validate(field, condition, message) {
+
+            if (!check(field, condition, message)) {
+                valid = false;
+
+                if (!firstInvalid) {
+                    firstInvalid = field;
+                }
+            }
+        }
+
+        const name = form.elements.full_name;
+        const email = form.elements.email;
+        const companions = form.elements.companions;
+        const travelers = form.elements.travelers;
+        const destination = form.elements.destination;
+        const days = form.elements.days;
+        const pace = form.elements.pace;
+        const budget = form.elements.budget;
+
+        const nameValue = name.value.trim();
+        const namePattern = /^[\p{L}\p{M}][\p{L}\p{M} .'-]{1,79}$/u;
+
+        validate(
+            name,
+            nameValue.length >= 2 &&
+            nameValue.length <= 80 &&
+            namePattern.test(nameValue),
+            "Please enter a valid name using letters only."
+        );
+
+        validate(
+            email,
+            email.value.trim() !== "" &&
+            email.validity.valid,
+            "Please enter a valid email address."
+        );
+
+        validate(
+            companions,
+            ["solo", "friends", "family", "couple"].includes(companions.value),
+            "Please select who you are travelling with."
+        );
+
+        const travelerCount = travelers.valueAsNumber;
+
+        validate(
+            travelers,
+            travelers.value !== "" &&
+            Number.isInteger(travelerCount) &&
+            travelerCount >= 1 &&
+            travelerCount <= 20,
+            "Enter a whole number between 1 and 20."
+        );
+
+        validate(
+            destination,
+            [
+                "riyadh",
+                "alula",
+                "alahsa",
+                "alkhobar",
+                "abha",
+                "albaha",
+                "taif",
+                "jeddah",
+                "yanbu",
+                "tabuk"
+            ].includes(destination.value),
+            "Please select a destination."
+        );
+
+        validate(
+            dateInput,
+            dateInput.value !== "" &&
+            dateInput.value >= localToday &&
+            dateInput.validity.valid,
+            "Please choose today or a future arrival date."
+        );
+
+        const dayCount = days.valueAsNumber;
+
+        validate(
+            days,
+            days.value !== "" &&
+            Number.isInteger(dayCount) &&
+            dayCount >= 1 &&
+            dayCount <= 7,
+            "Enter a whole number between 1 and 7."
+        );
+
+        validate(
+            pace,
+            ["balanced", "relaxed", "active"].includes(pace.value),
+            "Please select a daily pace."
+        );
+
+        const interests = form.querySelectorAll(
+            'input[name="interests[]"]:checked'
+        );
+
+        if (interests.length === 0) {
+
+            const error = document.createElement("p");
+            error.className = "field-error";
+            error.textContent = "Please select at least one interest.";
+
+            form.querySelector(".interest-grid").appendChild(error);
+
+            valid = false;
+
+            if (!firstInvalid) {
+                firstInvalid = form.querySelector(
+                    'input[name="interests[]"]'
+                );
+            }
+        }
+
+        validate(
+            budget,
+            ["flexible", "low", "medium", "high"].includes(budget.value),
+            "Please select a budget."
+        );
+
+        if (!valid) {
+
+            feedback.textContent = "Please correct the highlighted fields.";
+            feedback.className = "form-feedback error-message";
+
+            if (firstInvalid) {
+                firstInvalid.focus();
+            }
+
+            return false;
+        }
+
+        feedback.textContent = "Generating your itinerary...";
+        feedback.className = "form-feedback";
+
+        return true;
     }
 
     form.addEventListener("submit", function (event) {
-        event.preventDefault();
 
-        var isSeasonValid = validateSeason();
-        var isInterestsValid = validateInterests();
-        var isDurationValid = validateDuration();
-        var isTravelersValid = validateTravelers();
-        var isCompanionsValid = validateCompanions();
-        var isDestinationValid = validateDestination();
-
-        var feedback = document.getElementById("form-feedback");
-
-        if (
-            isSeasonValid &&
-            isInterestsValid &&
-            isDurationValid &&
-            isTravelersValid &&
-            isCompanionsValid &&
-            isDestinationValid
-        ) {
-           /* var selectedSeason = getCheckedRadioValue(document.forms["tripForm"].season);
-            var selectedCompanions = getCheckedRadioValue(document.forms["tripForm"].companions);
-            var selectedInterests = getCheckedValues(document.forms["tripForm"].interests);
-            var travelerCount = parseInt(travelersInput.value, 10);
-            var suggestedTip = getTripSuggestion(destinationSelect.value, selectedSeason, selectedCompanions);
-
-            feedback.style.visibility = "visible";
-            feedback.style.color = "#1f5c2e";
-            feedback.style.backgroundColor = "#eaf7ee";
-            feedback.style.borderColor = "#2e8b57";
-            feedback.innerHTML =
-                "<strong>Trip Plan Ready!</strong> Season: " +
-                selectedSeason +
-                " | Destination: " +
-                destinationSelect.value +
-                " | Duration: " +
-                durationSelect.value +
-                " | Travelers: " +
-                travelerCount +
-                " (" +
-                selectedCompanions +
-                ") | Interests: " +
-                selectedInterests.join(", ")+
-                "<br><strong>Suggested Tip:</strong> " +
-                suggestedTip;*/
-            document.tripForm.submit();
-        } else {
-            feedback.style.visibility = "visible";
-            feedback.style.color = "#b30000";
-            feedback.style.backgroundColor = "#fff0f0";
-            feedback.style.borderColor = "#cc0000";
-            feedback.textContent = "Please fix the highlighted fields before submitting your trip plan.";
+        if (!validateForm()) {
+            event.preventDefault();
         }
+
     });
 
-    function getTripSuggestion(dest, season, companions) {
-        var tip = "";
+    function clearFieldError(field) {
 
-        if (dest === "riyadh") {
-            tip = "Explore Diriyah, historic souqs, and modern city districts.";
-        } else if (dest === "alula") {
-            tip = "Plan desert stargazing and heritage site visits during cooler hours.";
-        } else if (dest === "alahsa") {
-            tip = "Visit the palm oasis, Al-Qarah mountain, and local traditional markets.";
-        } else if (dest === "alkhobar") {
-            tip = "Enjoy waterfront walks along the Corniche and coastal dining.";
-        } else if (dest === "abha") {
-            tip = "Pack a light jacket for highland breezes, mountain viewpoints, and green valleys.";
-        } else if (dest === "albaha") {
-            tip = "Focus on misty mountain trails, forests, and traditional stone villages.";
-        } else if (dest === "taif") {
-            tip = "Look for cool mountain weather, rose farms, and scenic ridge views.";
-        } else if (dest === "jeddah") {
-            tip = "Spend time around Al-Balad and the Red Sea waterfront in the evening.";
-        } else {
-            tip = "Balance outdoor sights with comfortable daytime pacing.";
-        }
+        const label = field.closest("label");
 
-        if (season === "summer") {
-            tip = tip + " Schedule outdoor stops early in the morning or after sunset.";
-        } else if (season === "winter") {
-            tip = tip + " Ideal season for desert and outdoor excursions across the kingdom.";
-        }
+        if (label) {
 
-        if (companions === "family") {
-            tip = tip + " Group nearby stops together for easier family travel.";
-        } else if (companions === "friends") {
-            tip = tip + " Mix shared activities with flexible free time for group preferences.";
-        }
+            const error = label.querySelector(".field-error");
 
-        return tip;
-    }
-
-    function hideAllErrors() {
-        var errors = document.getElementsByClassName("error");
-        for (var i = 0; i < errors.length; i++) {
-            errors[i].style.visibility = "hidden";
-            errors[i].style.color = "red";
-            errors[i].style.fontStyle = "italic";
-        }
-        travelersInput.style.borderColor = "";
-        travelersInput.style.backgroundColor = "";
-        durationSelect.style.borderColor = "";
-        durationSelect.style.backgroundColor = "";
-        destinationSelect.style.borderColor = "";
-        destinationSelect.style.backgroundColor = "";
-    }
-
-    function showError(errorId, inputElement, message) {
-        var errSpan = document.getElementById(errorId);
-        if (message !== "") {
-            errSpan.textContent = message;
-        }
-        errSpan.style.visibility = "visible";
-        errSpan.style.color = "red";
-        errSpan.style.fontStyle = "italic";
-
-        if (inputElement) {
-            inputElement.style.borderColor = "red";
-            inputElement.style.backgroundColor = "#fff5f5";
-        }
-    }
-
-    function clearError(errorId, inputElement) {
-        var errSpan = document.getElementById(errorId);
-        errSpan.style.visibility = "hidden";
-
-        if (inputElement) {
-            inputElement.style.borderColor = "";
-            inputElement.style.backgroundColor = "";
-        }
-    }
-
-    function getCheckedRadioValue(radioGroup) {
-        for (var i = 0; i < radioGroup.length; i++) {
-            if (radioGroup[i].checked) {
-                return radioGroup[i].value;
+            if (error) {
+                error.remove();
+                field.removeAttribute("aria-invalid");
             }
         }
-        return "";
-    }
 
-    function getCheckedValues(checkboxGroup) {
-        var selected = [];
-        for (var i = 0; i < checkboxGroup.length; i++) {
-            if (checkboxGroup[i].checked) {
-                selected.push(checkboxGroup[i].value);
+        if (field.name === "interests[]") {
+
+            const error = form.querySelector(
+                ".interest-grid .field-error"
+            );
+
+            const selected = form.querySelector(
+                'input[name="interests[]"]:checked'
+            );
+
+            if (error && selected) {
+                error.remove();
             }
         }
-        return selected;
     }
 
-    function validateSeason() {
-        var val = getCheckedRadioValue(document.forms["tripForm"].season);
-        if (val === "") {
-            showError("seasonError", null, "Please select a season.");
-            return false;
-        }
-        clearError("seasonError", null);
-        return true;
-    }
+    form.addEventListener("input", function (event) {
 
-    function validateInterests() {
-        var selected = getCheckedValues(document.forms["tripForm"] ["interests[]"]);
-        if (selected.length === 0) {
-            showError("interestsError", null, "Please select at least one interest.");
-            return false;
-        }
-        clearError("interestsError", null);
-        return true;
-    }
-
-    function validateDuration() {
-        if (durationSelect.value === "") {
-            showError("durationError", durationSelect, "Please choose a trip length.");
-            return false;
-        }
-        clearError("durationError", durationSelect);
-        return true;
-    }
-
-    function validateTravelers() {
-        var rawValue = travelersInput.value;
-
-        if (rawValue === "" || rawValue === " ") {
-            showError("travelersError", travelersInput, "Please enter the number of travelers.");
-            return false;
+        if (event.target.matches("input, select")) {
+            clearFieldError(event.target);
         }
 
-        var num = parseInt(rawValue, 10);
-        if (num !== num) {
-            showError("travelersError", travelersInput, "Travelers must be a valid number.");
-            return false;
+    });
+
+    form.addEventListener("change", function (event) {
+
+        if (event.target.matches("input, select")) {
+            clearFieldError(event.target);
         }
 
-        if (num < 1 || num > 20) {
-            showError("travelersError", travelersInput, "Travelers must be between 1 and 20.");
-            return false;
-        }
+    });
 
-        clearError("travelersError", travelersInput);
-        return true;
-    }
+    form.addEventListener("reset", function () {
 
-    function validateCompanions() {
-        var val = getCheckedRadioValue(document.forms["tripForm"].companions);
-        if (val === "") {
-            showError("companionsError", null, "Please select who you are traveling with.");
-            return false;
-        }
-        clearError("companionsError", null);
-        return true;
-    }
+        clearErrors();
 
-    function validateDestination() {
-        if (destinationSelect.value === "") {
-            showError("destinationError", destinationSelect, "Please choose a preferred destination.");
-            return false;
-        }
-        clearError("destinationError", destinationSelect);
-        return true;
-    }
+    });
+
 });
