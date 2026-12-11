@@ -42,8 +42,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if (!is_string($destination) ||
         !in_array(trim($destination), [
-            "riyadh", "alula", "alahsa", "alkhobar",
-            "abha", "albaha", "taif", "jeddah"
+                        "riyadh", "alula", "alahsa", "alkhobar",
+            "abha", "albaha", "taif", "jeddah",
+            "yanbu", "tabuk"
         ], true)) {
         $errors[] = "Invalid destination";
     }
@@ -79,7 +80,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             "abha"     => "Abha",
             "albaha"   => "Al-Baha",
             "taif"     => "Taif",
-            "jeddah"   => "Jeddah"
+            "jeddah"   => "Jeddah",
+            "yanbu"    => "Yanbu",
+            "tabuk"    => "Tabuk"
         ];
         $dest_db_name = mysqli_real_escape_string($con, $dest_name_map[$clean_destination]);
         $dest_res = mysqli_query($con, "SELECT id FROM destination WHERE name = '$dest_db_name' LIMIT 1");
