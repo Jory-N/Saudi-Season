@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,6 +9,7 @@
 </head>
 
 <body class="content-page">
+
 <header>
     <h1>Saudi Seasonal Travel Guide</h1>
     <nav>
@@ -25,19 +26,21 @@
     <h2>Find Your Saudi Escape</h2>
     <p>Tell us a little about your trip and we'll help you plan it.</p>
 
-    <form action="plan.php" method="POST">
+    <form id="tripForm" action="plan.php" method="POST" novalidate>
 
         <h3>Your Personal Information</h3>
 
         <label for="full_name">Full Name:</label><br>
-        <input type="text" id="full_name" name="full_name" required><br><br>
+        <input type="text" id="full_name" name="full_name" required>
+        <p id="nameError" class="field-error"></p>
 
         <label for="email">Email Address:</label><br>
-        <input type="email" id="email" name="email" required><br><br>
+        <input type="email" id="email" name="email" required>
+        <p id="emailError" class="field-error"></p>
 
         <h3>When do you want to travel?</h3>
 
-        <input type="radio" id="winter" name="season" value="winter" required>
+        <input type="radio" id="winter" name="season" value="winter">
         <label for="winter">Winter</label><br>
 
         <input type="radio" id="spring" name="season" value="spring">
@@ -48,6 +51,7 @@
 
         <input type="radio" id="autumn" name="season" value="autumn">
         <label for="autumn">Autumn</label>
+        <p id="seasonError" class="field-error"></p>
 
         <h3>What are you interested in?</h3>
 
@@ -65,6 +69,7 @@
 
         <input type="checkbox" id="city" name="interests[]" value="city">
         <label for="city">City experiences</label>
+        <p id="interestsError" class="field-error"></p>
 
         <h3>How long is your trip?</h3>
 
@@ -76,10 +81,11 @@
             <option value="3-4">3–4 days</option>
             <option value="5+">5+ days</option>
         </select>
+        <p id="durationError" class="field-error"></p>
 
         <h3>Who are you traveling with?</h3>
 
-        <input type="radio" id="solo" name="companions" value="solo" required>
+        <input type="radio" id="solo" name="companions" value="solo">
         <label for="solo">Solo</label><br>
 
         <input type="radio" id="friends" name="companions" value="friends">
@@ -87,6 +93,7 @@
 
         <input type="radio" id="family" name="companions" value="family">
         <label for="family">Family</label>
+        <p id="companionsError" class="field-error"></p>
 
         <h3>Preferred destination</h3>
 
@@ -105,11 +112,12 @@
             <option value="yanbu">Yanbu</option>
             <option value="tabuk">Tabuk</option>
         </select>
+        <p id="destinationError" class="field-error"></p>
 
-        <br><br>
+        <p id="form-feedback" class="form-feedback"></p>
 
         <input type="submit" value="Plan My Trip">
-        <input type="reset" value="Clear">
+        <input type="reset" id="resetBtn" value="Clear">
 
     </form>
 </div>
@@ -119,5 +127,8 @@
     <a href="my_trips.html" class="next-arrow">My Trips →</a>
 </footer>
 
+<script src="plan.js"></script>
+
 </body>
 </html>
+```
