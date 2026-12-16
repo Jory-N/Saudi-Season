@@ -13,8 +13,8 @@
 
     <nav>
         <a href="HomePage.html">Home | </a>
-        <a href="seasons.html">Explore The Cities | </a>
-        <a href="experiences.html">Different Experiences | </a>
+        <a href="seasons.php">Explore The Cities | </a>
+        <a href="experiences.php">Different Experiences | </a>
         <a href="compare.html">Compare Destinations | </a>
         <a href="plan.html">Plan Your Trip</a>
     </nav>
@@ -25,40 +25,45 @@
     <h2>Recommended Destinations</h2>
 
 <?php
+include 'db.php';
+
 if (isset($_GET['interest'])) {
-    $interest = $_GET['interest'];
-    $cities = array();
 
-    if ($interest == 'Heritage & Culture') {
-        $cities = array('AlUla', 'Riyadh', 'Jeddah', 'Al-Ahsa');
-    } elseif ($interest == 'Nature') {
-        $cities = array('Abha', 'Al-Ahsa', 'Al-Baha', 'Taif');
-    } elseif ($interest == 'Sea & Beaches') {
-        $cities = array('Jeddah', 'Al-Khobar');
-    } elseif ($interest == 'Adventure') {
-        $cities = array('Abha', 'AlUla', 'Al-Baha');
-    } elseif ($interest == 'City Experiences') {
-        $cities = array('Riyadh', 'Jeddah', 'Al-Khobar');
-    }
+    $interest = mysqli_real_escape_string($con, $_GET['interest']);
 
-    if (count($cities) > 0) {
-        echo '<h3>' . $interest . '</h3>';
+    $sql = "SELECT activities.name, destination.name AS destination_name
+            FROM activities
+            INNER JOIN destination
+            ON activities.destination_id = destination.id
+            WHERE activities.interest = '$interest'";
+
+    $result = mysqli_query($con, $sql);
+
+    if ($result && mysqli_num_rows($result) > 0) {
+
+        echo '<h3>' . htmlspecialchars($interest) . '</h3>';
         echo '<ul>';
 
-        foreach ($cities as $city) {
-            echo '<li>' . $city . '</li>';
-        }
+        while ($row = mysqli_fetch_assoc($result)) {
 
+            echo '<li>';
+            echo htmlspecialchars($row['name']);
+            echo ' - ';
+            echo htmlspecialchars($row['destination_name']);
+            echo '</li>';
+        }
         echo '</ul>';
     } else {
-        echo '<p>Please select a valid interest.</p>';
+
+        echo '<p>No activities found for this interest.</p>';
     }
 } else {
     echo '<p>Please select an interest.</p>';
+
 }
 ?>
 
-    <a href="experiences.html">Back to Different Experiences</a>
+    <a href="experiences.php">Back to Different Experiences</a>
 
     <p><a href="compare.html">Compare Destinations</a></p>
 
