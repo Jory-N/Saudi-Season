@@ -21,6 +21,7 @@ $result = mysqli_query($con, $query);
     <th>Activity Name</th>
     <th>Description</th>
     <th>Destination</th>
+    <th>Interest</th>
     <th>Action</th>
 </tr>
 
@@ -30,6 +31,7 @@ $result = mysqli_query($con, $query);
     <td><?php echo $row['id']; ?></td>
     <td><?php echo $row['name']; ?></td>
     <td><?php echo $row['description']; ?></td>
+    <td><?php echo $row['interest']; ?></td>
     <td><?php echo $row['destination_name']; ?></td>
 
     <td>
