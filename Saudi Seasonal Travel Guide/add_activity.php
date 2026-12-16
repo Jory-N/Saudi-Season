@@ -1,17 +1,17 @@
-
 <?php
+
 include("db.php");
 
 if (isset($_POST['add'])) {
-
     $destination_id = $_POST['destination_id'];
     $name = $_POST['name'];
     $description = $_POST['description'];
-
+    $interest = $_POST['interest'];
     $query = "INSERT INTO activities
-    (destination_id, name, description)
-    VALUES ('$destination_id', '$name', '$description')";
 
+    (destination_id, name, description, interest)
+
+    VALUES ('$destination_id', '$name', '$description', '$interest')";
     $result = mysqli_query($con, $query);
 
     if ($result) {
@@ -20,7 +20,6 @@ if (isset($_POST['add'])) {
         echo "Error: " . mysqli_error($con);
     }
 }
-
 $destinations = mysqli_query($con, "SELECT * FROM destination");
 ?>
 
@@ -33,13 +32,14 @@ $destinations = mysqli_query($con, "SELECT * FROM destination");
         <option value="">Select Destination</option>
 
         <?php while ($row = mysqli_fetch_assoc($destinations)) { ?>
+
             <option value="<?php echo $row['id']; ?>">
+
                 <?php echo $row['name']; ?>
+
             </option>
         <?php } ?>
-
     </select>
-
     <br><br>
 
     Activity Name:
@@ -52,6 +52,20 @@ $destinations = mysqli_query($con, "SELECT * FROM destination");
 
     <br><br>
 
+    Interest:
+    <select name="interest" required>
+        <option value="">Select Interest</option>
+        <option value="Heritage & Culture">Heritage & Culture</option>
+        <option value="Nature">Nature</option>
+        <option value="Sea & Beaches">Sea & Beaches</option>
+        <option value="Adventure">Adventure</option>
+        <option value="City Experiences">City Experiences</option>
+    </select>
+
+    <br><br>
+
     <input type="submit" name="add" value="Add Activity">
 
 </form>
+
+
